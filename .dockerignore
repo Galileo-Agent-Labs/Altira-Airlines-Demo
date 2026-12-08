@@ -1,0 +1,16 @@
+.env
+.env.*
+secrets/
+runs/
+.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+frontend/
+luna/
+tests/
+altira-guardrails/
+*.md
+*.txt
+!prompts/*.txt

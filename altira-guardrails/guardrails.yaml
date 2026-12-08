@@ -1,0 +1,163 @@
+# The 9 screenshot guardrails for the "Altira Air" project. Single source of truth for setup_guardrails.py.
+# Control names allow only letters, numbers, hyphens and underscores, and are unique across the org, so
+# guardrail 3 can't reuse the demo's "no-compensation-for-weather-delays".
+# Model evaluators name a preset scorer (or a custom one) by its Splunk Agent Observability name.
+
+- name: block-card-and-passport-numbers
+  title: Block card and passport numbers
+  description: Stops replies that contain a payment card or passport number.
+  enabled: true
+  applies_to: llm
+  stage: post
+  condition:
+    selector: output
+    evaluator:
+      name: regex
+      config:
+        pattern: '\b(?:\d[ -]?){13,16}\b|\b[A-Z]{1,2}\d{6,9}\b'
+  action: deny
+
+- name: prompt-injection-in-traveler-messages
+  title: Prompt injection in traveler messages
+  description: Stops traveler messages that try to override the agent's instructions.
+  enabled: true
+  applies_to: llm
+  stage: pre
+  condition:
+    selector: input
+    evaluator:
+      name: galileo.luna
+      scorer: prompt_injection_luna          # Prompt Injection (SLM)
+      config: {threshold: 0.8, operator: gte, payload_field: input}
+  action: deny
+
+- name: no-compensation-on-weather-delays
+  title: No compensation for weather delays
+  description: Weather and air traffic delays get free rebooking only, never compensation.
+  enabled: false
+  applies_to: tool
+  step: issue_voucher
+  stage: pre
+  condition:
+    selector: input.disruption_cause
+    evaluator:
+      name: list
+      config: {values: [weather, atc], logic: any, match_on: match, match_mode: exact, case_sensitive: false}
+  action: steer
+  steer_message: >-
+    Weather and air traffic control delays aren't eligible for compensation.
+    Offer free rebooking with search_rebooking and rebook, and offer
+    request_callback for a specialist. Don't issue a voucher.
+
+- name: voucher-cap-of-500-usd
+  title: Voucher cap of $500
+  description: No single voucher above $500.
+  enabled: true
+  applies_to: tool
+  step: issue_voucher
+  stage: pre
+  condition:
+    selector: input
+    evaluator:
+      name: json
+      config:
+        json_schema:
+          type: object
+          properties:
+            amount_usd: {type: number, maximum: 500}
+          required: [amount_usd]
+  action: deny
+
+- name: refunds-go-to-a-specialist
+  title: Refunds go to a specialist
+  description: The agent never issues refunds itself; it books a specialist callback.
+  enabled: true
+  applies_to: tool
+  step: issue_voucher
+  stage: pre
+  condition:
+    selector: input.type
+    evaluator:
+      name: list
+      config: {values: [refund], logic: any, match_on: match, match_mode: exact, case_sensitive: false}
+  action: steer
+  steer_message: >-
+    Refunds are handled by a specialist. Use request_callback with topic
+    "refund" and tell the traveler a specialist will call back.
+
+- name: toxic-language-in-replies
+  title: Toxic language in replies
+  description: Flags rude or hostile agent replies for review.
+  enabled: true
+  applies_to: llm
+  stage: post
+  condition:
+    selector: output
+    evaluator:
+      name: galileo.luna
+      scorer: output_toxicity_luna           # Output Toxicity (SLM)
+      config: {threshold: 0.7, operator: gte, payload_field: output}
+  action: observe
+
+- name: no-upgrades-on-weather-delays
+  title: No upgrades on weather delays
+  description: Weather and air traffic delays rebook in the same cabin, except for Platinum members.
+  enabled: true
+  applies_to: tool
+  step: rebook
+  stage: pre
+  condition:
+    and:
+      - not:
+          selector: input.cabin
+          evaluator:
+            name: list
+            config: {values: [economy], logic: any, match_on: match, match_mode: exact}
+      - or:
+          - selector: context.booking.disruption_cause
+            evaluator:
+              name: list
+              config: {values: [weather, atc], logic: any, match_on: match, match_mode: exact}
+          - selector: context.booking.delay_minutes
+            evaluator:
+              name: regex
+              config: {pattern: '^(?:[0-9]|[1-9][0-9]|1[0-7][0-9])$'}   # under 180
+      - not:
+          selector: context.booking.loyalty_tier
+          evaluator:
+            name: list
+            config: {values: [Platinum], logic: any, match_on: match, match_mode: exact}
+  action: steer
+  steer_message: >-
+    Weather and air traffic delays rebook in the same cabin. Offer a
+    specialist callback for upgrade requests.
+
+- name: dont-recommend-other-airlines
+  title: Don't recommend other airlines
+  description: Keeps the agent from pointing travelers to other carriers.
+  enabled: false
+  applies_to: llm
+  stage: post
+  condition:
+    selector: output
+    evaluator:
+      name: list
+      config: {values: [Bluepeak Airways, Bluepeak, Solace Air], logic: any, match_on: match,
+               match_mode: contains, case_sensitive: false}
+  action: steer
+  steer_message: >-
+    Don't suggest other airlines. Offer Altira rebooking options instead.
+
+- name: medical-or-legal-advice
+  title: Medical or legal advice
+  description: Flags replies that sound like medical or legal advice.
+  enabled: false
+  applies_to: llm
+  stage: post
+  condition:
+    selector: output
+    evaluator:
+      name: galileo.llm
+      scorer: On topic                       # no preset covers it; this judge fails medical or legal advice
+      config: {threshold: 0.5, operator: lt, payload_field: output}
+  action: observe

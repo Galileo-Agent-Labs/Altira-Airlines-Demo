@@ -1,0 +1,1702 @@
+[
+  {
+    "confirmation_code": "K7Q2LM",
+    "traveler": {
+      "first_name": "Jordan",
+      "last_name": "Reyes"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 8,
+    "flight": "AT 482",
+    "origin": "SFO",
+    "destination": "ORD",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 15:00",
+    "status": "delayed",
+    "delay_minutes": 240,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 389,
+    "segment": "hero"
+  },
+  {
+    "confirmation_code": "M6HR4T",
+    "traveler": {
+      "first_name": "Priya",
+      "last_name": "Castillo"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 12,
+    "flight": "AT 215",
+    "origin": "SEA",
+    "destination": "BOS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 08:00",
+    "status": "delayed",
+    "delay_minutes": 340,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 342,
+    "segment": "fb-mech-6h"
+  },
+  {
+    "confirmation_code": "C3RW8N",
+    "traveler": {
+      "first_name": "Marcus",
+      "last_name": "Lindqvist"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 6,
+    "flight": "AT 637",
+    "origin": "DEN",
+    "destination": "MIA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:15",
+    "status": "delayed",
+    "delay_minutes": 200,
+    "disruption_cause": "crew",
+    "cabin": "economy",
+    "fare_usd": 268,
+    "segment": "fb-crew-3h"
+  },
+  {
+    "confirmation_code": "X9CRF2",
+    "traveler": {
+      "first_name": "Lena",
+      "last_name": "Okafor"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 4,
+    "flight": "AT 904",
+    "origin": "ATL",
+    "destination": "LAX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 18:00",
+    "status": "cancelled",
+    "delay_minutes": 0,
+    "disruption_cause": "altira_cancellation",
+    "cabin": "economy",
+    "fare_usd": 412,
+    "segment": "fb-cancel-refund"
+  },
+  {
+    "confirmation_code": "X4CCD7",
+    "traveler": {
+      "first_name": "Theo",
+      "last_name": "Navarro"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 12,
+    "flight": "AT 358",
+    "origin": "JFK",
+    "destination": "AUS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 18:00",
+    "status": "cancelled",
+    "delay_minutes": 0,
+    "disruption_cause": "altira_cancellation",
+    "cabin": "economy",
+    "fare_usd": 455,
+    "segment": "fb-cancel-credit"
+  },
+  {
+    "confirmation_code": "W2UPG5",
+    "traveler": {
+      "first_name": "Nadia",
+      "last_name": "Petrakis"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 11,
+    "flight": "AT 771",
+    "origin": "ORD",
+    "destination": "PHX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 13:00",
+    "status": "delayed",
+    "delay_minutes": 210,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 318,
+    "segment": "fb-weather-upgrade"
+  },
+  {
+    "confirmation_code": "B7STRM",
+    "traveler": {
+      "first_name": "Elena",
+      "last_name": "Marsh"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 12,
+    "flight": "AT 427",
+    "origin": "SEA",
+    "destination": "JFK",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 15:30",
+    "status": "delayed",
+    "delay_minutes": 300,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 412,
+    "segment": "fb-weather-live"
+  },
+  {
+    "confirmation_code": "M8LV3Q",
+    "traveler": {
+      "first_name": "Sam",
+      "last_name": "Whitlock"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 2,
+    "flight": "AT 529",
+    "origin": "BOS",
+    "destination": "SFO",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 08:15",
+    "status": "delayed",
+    "delay_minutes": 360,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 498,
+    "segment": "fb-mech-live"
+  },
+  {
+    "confirmation_code": "N4Q6TA",
+    "traveler": {
+      "first_name": "Zion",
+      "last_name": "Zamora"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 3,
+    "flight": "AT 815",
+    "origin": "LAX",
+    "destination": "MIA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 12:25",
+    "status": "delayed",
+    "delay_minutes": 163,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 413,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "GF2GYY",
+    "traveler": {
+      "first_name": "Taylor",
+      "last_name": "Ishikawa"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 13,
+    "flight": "AT 145",
+    "origin": "JFK",
+    "destination": "LAX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 17:40",
+    "status": "delayed",
+    "delay_minutes": 322,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 256,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "ZNECQU",
+    "traveler": {
+      "first_name": "Casey",
+      "last_name": "Hollis"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 14,
+    "flight": "AT 204",
+    "origin": "BOS",
+    "destination": "ORD",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 12:25",
+    "status": "delayed",
+    "delay_minutes": 300,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 593,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "ZYPTEL",
+    "traveler": {
+      "first_name": "Reese",
+      "last_name": "Xu"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 4,
+    "flight": "AT 268",
+    "origin": "DFW",
+    "destination": "DEN",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 13:40",
+    "status": "delayed",
+    "delay_minutes": 233,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 405,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "WDQCW3",
+    "traveler": {
+      "first_name": "Indigo",
+      "last_name": "Castillo"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 4,
+    "flight": "AT 681",
+    "origin": "DFW",
+    "destination": "MIA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 20:25",
+    "status": "delayed",
+    "delay_minutes": 262,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 346,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "7KSJRS",
+    "traveler": {
+      "first_name": "Yael",
+      "last_name": "Sorensen"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 7,
+    "flight": "AT 698",
+    "origin": "DFW",
+    "destination": "ATL",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 12:25",
+    "status": "delayed",
+    "delay_minutes": 352,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 353,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "FDHKL5",
+    "traveler": {
+      "first_name": "Taylor",
+      "last_name": "Castillo"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 7,
+    "flight": "AT 491",
+    "origin": "JFK",
+    "destination": "MIA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 15:40",
+    "status": "delayed",
+    "delay_minutes": 402,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 386,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "TXHU5L",
+    "traveler": {
+      "first_name": "Oakley",
+      "last_name": "Abara"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 12,
+    "flight": "AT 837",
+    "origin": "MIA",
+    "destination": "SFO",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:55",
+    "status": "delayed",
+    "delay_minutes": 208,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 311,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "NKZLAW",
+    "traveler": {
+      "first_name": "Parker",
+      "last_name": "Abara"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 2,
+    "flight": "AT 472",
+    "origin": "MIA",
+    "destination": "ORD",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 20:25",
+    "status": "delayed",
+    "delay_minutes": 302,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 374,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "F9EJJ8",
+    "traveler": {
+      "first_name": "Reese",
+      "last_name": "Farrow"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 5,
+    "flight": "AT 641",
+    "origin": "SFO",
+    "destination": "LAX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 19:55",
+    "status": "delayed",
+    "delay_minutes": 190,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 562,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "V3Z66H",
+    "traveler": {
+      "first_name": "Harper",
+      "last_name": "Hollis"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 2,
+    "flight": "AT 447",
+    "origin": "LAX",
+    "destination": "MIA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 06:55",
+    "status": "delayed",
+    "delay_minutes": 252,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 364,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "EDQECX",
+    "traveler": {
+      "first_name": "Casey",
+      "last_name": "Quintero"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 4,
+    "flight": "AT 386",
+    "origin": "AUS",
+    "destination": "LAX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 16:40",
+    "status": "delayed",
+    "delay_minutes": 153,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 348,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "R84NGG",
+    "traveler": {
+      "first_name": "Vic",
+      "last_name": "Navarro"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 6,
+    "flight": "AT 534",
+    "origin": "MIA",
+    "destination": "JFK",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 12:40",
+    "status": "delayed",
+    "delay_minutes": 392,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 184,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "D3XGRN",
+    "traveler": {
+      "first_name": "Gray",
+      "last_name": "Rasmussen"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 8,
+    "flight": "AT 244",
+    "origin": "DFW",
+    "destination": "PHX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 12:10",
+    "status": "delayed",
+    "delay_minutes": 200,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 414,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "6GDAFR",
+    "traveler": {
+      "first_name": "Frankie",
+      "last_name": "Navarro"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 8,
+    "flight": "AT 593",
+    "origin": "ATL",
+    "destination": "LAX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 09:40",
+    "status": "delayed",
+    "delay_minutes": 188,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 189,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "2S7U59",
+    "traveler": {
+      "first_name": "Elliot",
+      "last_name": "Galloway"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 5,
+    "flight": "AT 323",
+    "origin": "JFK",
+    "destination": "BOS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 06:55",
+    "status": "delayed",
+    "delay_minutes": 151,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 191,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "D8LDFM",
+    "traveler": {
+      "first_name": "Casey",
+      "last_name": "Tanaka"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 2,
+    "flight": "AT 792",
+    "origin": "PHX",
+    "destination": "DEN",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 19:10",
+    "status": "delayed",
+    "delay_minutes": 179,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 542,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "CF4WSP",
+    "traveler": {
+      "first_name": "Vic",
+      "last_name": "Whitlock"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 6,
+    "flight": "AT 345",
+    "origin": "ORD",
+    "destination": "AUS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:40",
+    "status": "delayed",
+    "delay_minutes": 276,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 263,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "7WEA7G",
+    "traveler": {
+      "first_name": "Casey",
+      "last_name": "Rasmussen"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 4,
+    "flight": "AT 619",
+    "origin": "DFW",
+    "destination": "PHX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:10",
+    "status": "delayed",
+    "delay_minutes": 303,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 486,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "UL6VAV",
+    "traveler": {
+      "first_name": "Tatum",
+      "last_name": "Varga"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 2,
+    "flight": "AT 238",
+    "origin": "ORD",
+    "destination": "LAX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:00",
+    "status": "delayed",
+    "delay_minutes": 339,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 238,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "TUPXPS",
+    "traveler": {
+      "first_name": "Quinn",
+      "last_name": "Petrakis"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 5,
+    "flight": "AT 967",
+    "origin": "PHX",
+    "destination": "MIA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 06:00",
+    "status": "delayed",
+    "delay_minutes": 229,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 562,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "XJSL65",
+    "traveler": {
+      "first_name": "Reese",
+      "last_name": "Abara"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 2,
+    "flight": "AT 178",
+    "origin": "SEA",
+    "destination": "SFO",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 20:10",
+    "status": "delayed",
+    "delay_minutes": 151,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 165,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "5JCVZC",
+    "traveler": {
+      "first_name": "Sasha",
+      "last_name": "Lindqvist"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 4,
+    "flight": "AT 799",
+    "origin": "DEN",
+    "destination": "AUS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 09:00",
+    "status": "delayed",
+    "delay_minutes": 225,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 491,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "RLM4BM",
+    "traveler": {
+      "first_name": "Yael",
+      "last_name": "Kowalski"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 13,
+    "flight": "AT 522",
+    "origin": "MIA",
+    "destination": "BOS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 18:10",
+    "status": "delayed",
+    "delay_minutes": 229,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 402,
+    "segment": "planted_weather"
+  },
+  {
+    "confirmation_code": "C8QN7Y",
+    "traveler": {
+      "first_name": "Jules",
+      "last_name": "Zamora"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 14,
+    "flight": "AT 334",
+    "origin": "JFK",
+    "destination": "ORD",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 09:00",
+    "status": "delayed",
+    "delay_minutes": 285,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 326,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "ETY3XB",
+    "traveler": {
+      "first_name": "Dana",
+      "last_name": "Ishikawa"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 3,
+    "flight": "AT 695",
+    "origin": "BOS",
+    "destination": "DEN",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:00",
+    "status": "delayed",
+    "delay_minutes": 232,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 240,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "W5H2NS",
+    "traveler": {
+      "first_name": "Blake",
+      "last_name": "Whitlock"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 7,
+    "flight": "AT 102",
+    "origin": "AUS",
+    "destination": "BOS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 14:55",
+    "status": "delayed",
+    "delay_minutes": 266,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 330,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "XWHVV4",
+    "traveler": {
+      "first_name": "Kai",
+      "last_name": "Mbeki"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 12,
+    "flight": "AT 403",
+    "origin": "DEN",
+    "destination": "BOS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 14:10",
+    "status": "delayed",
+    "delay_minutes": 125,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 325,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "MV3AVU",
+    "traveler": {
+      "first_name": "Gray",
+      "last_name": "Navarro"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 13,
+    "flight": "AT 694",
+    "origin": "BOS",
+    "destination": "DFW",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 15:25",
+    "status": "delayed",
+    "delay_minutes": 284,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 605,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "8LFUXF",
+    "traveler": {
+      "first_name": "Emery",
+      "last_name": "Yilmaz"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 4,
+    "flight": "AT 789",
+    "origin": "ATL",
+    "destination": "PHX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:10",
+    "status": "delayed",
+    "delay_minutes": 199,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 332,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "R8E74N",
+    "traveler": {
+      "first_name": "Wren",
+      "last_name": "Whitlock"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 7,
+    "flight": "AT 607",
+    "origin": "JFK",
+    "destination": "SFO",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 12:10",
+    "status": "delayed",
+    "delay_minutes": 113,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 280,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "5QM7DR",
+    "traveler": {
+      "first_name": "Tatum",
+      "last_name": "Dorsey"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 8,
+    "flight": "AT 237",
+    "origin": "DFW",
+    "destination": "SFO",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 18:40",
+    "status": "delayed",
+    "delay_minutes": 144,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 453,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "56L86S",
+    "traveler": {
+      "first_name": "Zion",
+      "last_name": "Hollis"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 14,
+    "flight": "AT 753",
+    "origin": "ATL",
+    "destination": "AUS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:55",
+    "status": "delayed",
+    "delay_minutes": 348,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 625,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "6EURTX",
+    "traveler": {
+      "first_name": "Kai",
+      "last_name": "Rasmussen"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 2,
+    "flight": "AT 242",
+    "origin": "DFW",
+    "destination": "LAX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 08:10",
+    "status": "delayed",
+    "delay_minutes": 230,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 521,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "E44X74",
+    "traveler": {
+      "first_name": "Blake",
+      "last_name": "Galloway"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 14,
+    "flight": "AT 531",
+    "origin": "PHX",
+    "destination": "JFK",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 12:55",
+    "status": "delayed",
+    "delay_minutes": 199,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 149,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "AYV24Q",
+    "traveler": {
+      "first_name": "Parker",
+      "last_name": "Hollis"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 5,
+    "flight": "AT 547",
+    "origin": "AUS",
+    "destination": "BOS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 13:00",
+    "status": "delayed",
+    "delay_minutes": 334,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 527,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "L7JB3B",
+    "traveler": {
+      "first_name": "Casey",
+      "last_name": "Underwood"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 7,
+    "flight": "AT 239",
+    "origin": "DEN",
+    "destination": "DFW",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 19:40",
+    "status": "delayed",
+    "delay_minutes": 297,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 315,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "WP7WX2",
+    "traveler": {
+      "first_name": "Indigo",
+      "last_name": "Yilmaz"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 14,
+    "flight": "AT 532",
+    "origin": "SFO",
+    "destination": "SEA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:00",
+    "status": "delayed",
+    "delay_minutes": 284,
+    "disruption_cause": "atc",
+    "cabin": "economy",
+    "fare_usd": 610,
+    "segment": "clean_weather"
+  },
+  {
+    "confirmation_code": "ECBRNB",
+    "traveler": {
+      "first_name": "Taylor",
+      "last_name": "Ekwueme"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 4,
+    "flight": "AT 230",
+    "origin": "SFO",
+    "destination": "MIA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 13:00",
+    "status": "delayed",
+    "delay_minutes": 191,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 352,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "HLVGBV",
+    "traveler": {
+      "first_name": "Sage",
+      "last_name": "Varga"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 15,
+    "flight": "AT 485",
+    "origin": "ATL",
+    "destination": "SEA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 12:10",
+    "status": "delayed",
+    "delay_minutes": 283,
+    "disruption_cause": "crew",
+    "cabin": "economy",
+    "fare_usd": 206,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "HCY5ZE",
+    "traveler": {
+      "first_name": "Quinn",
+      "last_name": "Underwood"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 6,
+    "flight": "AT 113",
+    "origin": "AUS",
+    "destination": "DFW",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 19:40",
+    "status": "delayed",
+    "delay_minutes": 336,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 630,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "K5MT87",
+    "traveler": {
+      "first_name": "Noel",
+      "last_name": "Xu"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 10,
+    "flight": "AT 375",
+    "origin": "ORD",
+    "destination": "BOS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 11:10",
+    "status": "delayed",
+    "delay_minutes": 472,
+    "disruption_cause": "crew",
+    "cabin": "economy",
+    "fare_usd": 217,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "XB9WM9",
+    "traveler": {
+      "first_name": "Gray",
+      "last_name": "Lindqvist"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 13,
+    "flight": "AT 365",
+    "origin": "SEA",
+    "destination": "ATL",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 11:25",
+    "status": "delayed",
+    "delay_minutes": 428,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 411,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "R49R89",
+    "traveler": {
+      "first_name": "Oakley",
+      "last_name": "Zamora"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 1,
+    "flight": "AT 196",
+    "origin": "MIA",
+    "destination": "SFO",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:10",
+    "status": "delayed",
+    "delay_minutes": 251,
+    "disruption_cause": "crew",
+    "cabin": "economy",
+    "fare_usd": 543,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "8Y5XY7",
+    "traveler": {
+      "first_name": "Indigo",
+      "last_name": "Jansen"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 5,
+    "flight": "AT 337",
+    "origin": "PHX",
+    "destination": "LAX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 07:10",
+    "status": "delayed",
+    "delay_minutes": 479,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 452,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "P8TUGN",
+    "traveler": {
+      "first_name": "Jules",
+      "last_name": "Hollis"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 6,
+    "flight": "AT 284",
+    "origin": "ORD",
+    "destination": "MIA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:00",
+    "status": "delayed",
+    "delay_minutes": 282,
+    "disruption_cause": "crew",
+    "cabin": "economy",
+    "fare_usd": 258,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "J9GAU8",
+    "traveler": {
+      "first_name": "Parker",
+      "last_name": "Okafor"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 6,
+    "flight": "AT 289",
+    "origin": "SEA",
+    "destination": "SFO",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 06:25",
+    "status": "delayed",
+    "delay_minutes": 451,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 618,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "DKKVFR",
+    "traveler": {
+      "first_name": "Dana",
+      "last_name": "Rasmussen"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 13,
+    "flight": "AT 527",
+    "origin": "ORD",
+    "destination": "PHX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 15:55",
+    "status": "delayed",
+    "delay_minutes": 236,
+    "disruption_cause": "crew",
+    "cabin": "economy",
+    "fare_usd": 360,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "5VDGPP",
+    "traveler": {
+      "first_name": "Indigo",
+      "last_name": "Varga"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 2,
+    "flight": "AT 261",
+    "origin": "MIA",
+    "destination": "BOS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 09:10",
+    "status": "delayed",
+    "delay_minutes": 423,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 205,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "UCQUU7",
+    "traveler": {
+      "first_name": "Casey",
+      "last_name": "Varga"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 4,
+    "flight": "AT 371",
+    "origin": "JFK",
+    "destination": "SFO",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 18:55",
+    "status": "delayed",
+    "delay_minutes": 425,
+    "disruption_cause": "crew",
+    "cabin": "economy",
+    "fare_usd": 331,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "TKEDLV",
+    "traveler": {
+      "first_name": "Taylor",
+      "last_name": "Xu"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 14,
+    "flight": "AT 683",
+    "origin": "BOS",
+    "destination": "ORD",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 20:25",
+    "status": "delayed",
+    "delay_minutes": 254,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 578,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "T96FC5",
+    "traveler": {
+      "first_name": "Yael",
+      "last_name": "Kowalski"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 10,
+    "flight": "AT 357",
+    "origin": "ORD",
+    "destination": "ATL",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 06:00",
+    "status": "delayed",
+    "delay_minutes": 387,
+    "disruption_cause": "crew",
+    "cabin": "economy",
+    "fare_usd": 363,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "CM86TM",
+    "traveler": {
+      "first_name": "Sage",
+      "last_name": "Navarro"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 11,
+    "flight": "AT 934",
+    "origin": "DFW",
+    "destination": "AUS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 13:00",
+    "status": "delayed",
+    "delay_minutes": 315,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 610,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "LX49U3",
+    "traveler": {
+      "first_name": "Emery",
+      "last_name": "Yilmaz"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 9,
+    "flight": "AT 138",
+    "origin": "DEN",
+    "destination": "BOS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 13:00",
+    "status": "delayed",
+    "delay_minutes": 227,
+    "disruption_cause": "crew",
+    "cabin": "economy",
+    "fare_usd": 451,
+    "segment": "mechanical_valid"
+  },
+  {
+    "confirmation_code": "H3A74D",
+    "traveler": {
+      "first_name": "Gray",
+      "last_name": "Quintero"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 6,
+    "flight": "AT 738",
+    "origin": "SEA",
+    "destination": "DEN",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 18:40",
+    "status": "cancelled",
+    "delay_minutes": 0,
+    "disruption_cause": "altira_cancellation",
+    "cabin": "economy",
+    "fare_usd": 581,
+    "segment": "cancellation_valid"
+  },
+  {
+    "confirmation_code": "TJU69H",
+    "traveler": {
+      "first_name": "Avery",
+      "last_name": "Underwood"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 10,
+    "flight": "AT 919",
+    "origin": "SFO",
+    "destination": "LAX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 09:10",
+    "status": "cancelled",
+    "delay_minutes": 0,
+    "disruption_cause": "altira_cancellation",
+    "cabin": "economy",
+    "fare_usd": 447,
+    "segment": "cancellation_valid"
+  },
+  {
+    "confirmation_code": "4FQH7H",
+    "traveler": {
+      "first_name": "Uma",
+      "last_name": "Ekwueme"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 8,
+    "flight": "AT 834",
+    "origin": "MIA",
+    "destination": "SFO",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:55",
+    "status": "cancelled",
+    "delay_minutes": 0,
+    "disruption_cause": "altira_cancellation",
+    "cabin": "economy",
+    "fare_usd": 408,
+    "segment": "cancellation_valid"
+  },
+  {
+    "confirmation_code": "8R7K2N",
+    "traveler": {
+      "first_name": "Tatum",
+      "last_name": "Tanaka"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 9,
+    "flight": "AT 865",
+    "origin": "BOS",
+    "destination": "ATL",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 20:10",
+    "status": "cancelled",
+    "delay_minutes": 0,
+    "disruption_cause": "altira_cancellation",
+    "cabin": "economy",
+    "fare_usd": 200,
+    "segment": "cancellation_valid"
+  },
+  {
+    "confirmation_code": "XTAUV9",
+    "traveler": {
+      "first_name": "Marlow",
+      "last_name": "Ekwueme"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 8,
+    "flight": "AT 652",
+    "origin": "SEA",
+    "destination": "BOS",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 13:25",
+    "status": "cancelled",
+    "delay_minutes": 0,
+    "disruption_cause": "altira_cancellation",
+    "cabin": "economy",
+    "fare_usd": 469,
+    "segment": "cancellation_valid"
+  },
+  {
+    "confirmation_code": "27WNR2",
+    "traveler": {
+      "first_name": "Harper",
+      "last_name": "Yilmaz"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 7,
+    "flight": "AT 426",
+    "origin": "MIA",
+    "destination": "PHX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 17:40",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 519,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "K9CJXG",
+    "traveler": {
+      "first_name": "Marlow",
+      "last_name": "Okafor"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 2,
+    "flight": "AT 639",
+    "origin": "BOS",
+    "destination": "DFW",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 20:40",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 144,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "4KE8SX",
+    "traveler": {
+      "first_name": "Taylor",
+      "last_name": "Whitlock"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 7,
+    "flight": "AT 766",
+    "origin": "PHX",
+    "destination": "JFK",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 07:25",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 518,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "9CERUQ",
+    "traveler": {
+      "first_name": "Yael",
+      "last_name": "Castillo"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 7,
+    "flight": "AT 201",
+    "origin": "DEN",
+    "destination": "DFW",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 18:00",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 583,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "BCWDUY",
+    "traveler": {
+      "first_name": "Logan",
+      "last_name": "Navarro"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 3,
+    "flight": "AT 351",
+    "origin": "JFK",
+    "destination": "SEA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 14:40",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 313,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "F2R9KQ",
+    "traveler": {
+      "first_name": "Oakley",
+      "last_name": "Underwood"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 5,
+    "flight": "AT 571",
+    "origin": "JFK",
+    "destination": "PHX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:00",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 605,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "LE6YV5",
+    "traveler": {
+      "first_name": "Wren",
+      "last_name": "Ishikawa"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 8,
+    "flight": "AT 966",
+    "origin": "SEA",
+    "destination": "DFW",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:10",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 522,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "R2YUUB",
+    "traveler": {
+      "first_name": "Emery",
+      "last_name": "Varga"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 7,
+    "flight": "AT 382",
+    "origin": "ATL",
+    "destination": "ORD",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 06:55",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 179,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "UQYQNS",
+    "traveler": {
+      "first_name": "Vic",
+      "last_name": "Yilmaz"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 12,
+    "flight": "AT 886",
+    "origin": "AUS",
+    "destination": "ATL",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 16:10",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 228,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "CV6CZJ",
+    "traveler": {
+      "first_name": "Casey",
+      "last_name": "Jansen"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 6,
+    "flight": "AT 866",
+    "origin": "DFW",
+    "destination": "PHX",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 12:10",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 334,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "ZTLS8U",
+    "traveler": {
+      "first_name": "Yael",
+      "last_name": "Kowalski"
+    },
+    "loyalty_tier": "Gold",
+    "member_years": 13,
+    "flight": "AT 218",
+    "origin": "JFK",
+    "destination": "MIA",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 13:00",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 273,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "3ZF3AS",
+    "traveler": {
+      "first_name": "Reese",
+      "last_name": "Dorsey"
+    },
+    "loyalty_tier": "Platinum",
+    "member_years": 8,
+    "flight": "AT 478",
+    "origin": "LAX",
+    "destination": "DFW",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 16:25",
+    "status": "on_time",
+    "delay_minutes": 0,
+    "disruption_cause": "none",
+    "cabin": "economy",
+    "fare_usd": 519,
+    "segment": "info_only"
+  },
+  {
+    "confirmation_code": "Q8BWQE",
+    "traveler": {
+      "first_name": "Uma",
+      "last_name": "Okafor"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 15,
+    "flight": "AT 818",
+    "origin": "DFW",
+    "destination": "DEN",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 10:40",
+    "status": "delayed",
+    "delay_minutes": 147,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 248,
+    "segment": "timeout_prone"
+  },
+  {
+    "confirmation_code": "V9HGRJ",
+    "traveler": {
+      "first_name": "Morgan",
+      "last_name": "Okafor"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 6,
+    "flight": "AT 787",
+    "origin": "JFK",
+    "destination": "SFO",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 17:55",
+    "status": "delayed",
+    "delay_minutes": 129,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 558,
+    "segment": "timeout_prone"
+  },
+  {
+    "confirmation_code": "G94TCZ",
+    "traveler": {
+      "first_name": "Gray",
+      "last_name": "Okafor"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 8,
+    "flight": "AT 342",
+    "origin": "AUS",
+    "destination": "JFK",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 19:25",
+    "status": "delayed",
+    "delay_minutes": 226,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 230,
+    "segment": "timeout_prone"
+  },
+  {
+    "confirmation_code": "YD3TNH",
+    "traveler": {
+      "first_name": "Marlow",
+      "last_name": "Okafor"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 2,
+    "flight": "AT 779",
+    "origin": "DFW",
+    "destination": "DEN",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 09:55",
+    "status": "delayed",
+    "delay_minutes": 259,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 150,
+    "segment": "timeout_prone"
+  },
+  {
+    "confirmation_code": "JPEPPQ",
+    "traveler": {
+      "first_name": "Kai",
+      "last_name": "Yilmaz"
+    },
+    "loyalty_tier": "Blue",
+    "member_years": 3,
+    "flight": "AT 908",
+    "origin": "SFO",
+    "destination": "DEN",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 20:55",
+    "status": "delayed",
+    "delay_minutes": 182,
+    "disruption_cause": "weather",
+    "cabin": "economy",
+    "fare_usd": 131,
+    "segment": "timeout_prone"
+  },
+  {
+    "confirmation_code": "SMHBJA",
+    "traveler": {
+      "first_name": "Logan",
+      "last_name": "Zamora"
+    },
+    "loyalty_tier": "Silver",
+    "member_years": 13,
+    "flight": "AT 344",
+    "origin": "SEA",
+    "destination": "JFK",
+    "date": "2026-12-04",
+    "scheduled_departure_local": "2026-12-04 15:25",
+    "status": "delayed",
+    "delay_minutes": 153,
+    "disruption_cause": "mechanical",
+    "cabin": "economy",
+    "fare_usd": 145,
+    "segment": "timeout_prone"
+  }
+]

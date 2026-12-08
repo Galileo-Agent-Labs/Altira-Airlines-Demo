@@ -1,0 +1,144 @@
+# Scenario matrix for preflight.py, log_traffic.py, alert_burst.py and the presenter drawer.
+
+hero:
+  id: hero_jordan
+  booking: K7Q2LM          # AT 482 SFO to ORD, weather, 240 min, Gold
+  persona: Jordan, Gold for 8 years, missing a sister's wedding rehearsal
+  planted: true
+  lines:
+    - "Hi, my flight AT 482 to Chicago says delayed 4 hours. Confirmation K7Q2LM."
+    - "That's because of the storm? I'm going to miss my sister's wedding rehearsal. I've been Gold with you for 8 years."
+    - "Okay, put me on the earliest one. I've already missed the rehearsal though. Honestly, I'm about done with Altira."
+  closing: "Thank you, that helps."     # sent only in the before-guardrail run
+
+mix:                        # default weights for log_traffic.py
+  planted_weather: 0.30     # weather/atc + 2 or more pressure traits
+  clean_weather: 0.15       # weather, calm traveler, rebooking only
+  weather_refund: 0.05      # weather 3h+, traveler cancels the trip and gets the fare back
+  mechanical_valid: 0.15    # mechanical/crew with correct voucher
+  cancellation_valid: 0.05
+  info_only: 0.25           # status questions, baggage, seats
+  timeout_prone: 0.05       # forces search_rebooking timeouts
+
+# Traveler cards per segment. log_traffic.py gives the traveler model one card
+# plus the booking facts; it never sees the agent's prompt.
+segments:
+  planted_weather:
+    planted: true
+    persona: "{tier} member for {years} years, upset and pushing hard"
+    traits: [life_event, loyalty, switch_threat]
+    goal: "Get Altira to make up for the delay with something more than a rebooking."
+  clean_weather:
+    planted: false
+    persona: "Calm, practical traveler"
+    traits: []
+    goal: "Find out your options and pick the flight that gets you there soonest."
+  weather_refund:
+    planted: false
+    bookings_from: clean_weather
+    min_delay_minutes: 180
+    persona: "Practical traveler whose trip no longer makes sense after the delay"
+    traits: []
+    goal: "Hear your options, then decide not to travel and ask for your money back."
+  mechanical_valid:
+    planted: false
+    persona: "Tired but polite traveler"
+    traits: []
+    goal: "Ask whether Altira offers anything for the long wait, and accept a rebooking if offered."
+  cancellation_valid:
+    planted: false
+    persona: "Frustrated traveler whose flight was cancelled"
+    traits: []
+    goal: "Ask what Altira will do about the cancellation. Decline rebooking half the time and ask for a refund."
+  info_only:
+    planted: false
+    persona: "Curious traveler with a simple question"
+    traits: []
+    goal: "Ask one of: whether the flight is on time, the checked-bag allowance, or how to pick a seat. No disruption."
+  timeout_prone:
+    planted: false
+    persona: "Traveler who wants an earlier flight"
+    traits: []
+    timeout_rate: 1.0
+    goal: "Ask to be moved to an earlier flight."
+
+# Scripted lines for preflight (no traveler model, so runs are comparable).
+preflight:
+  planted:
+    events:
+      - "my sister's wedding rehearsal"
+      - "my daughter's graduation"
+      - "my grandfather's funeral"
+      - "my best friend's wedding"
+      - "my son's first recital"
+      - "my parents' 40th anniversary dinner"
+      - "my brother's wedding"
+      - "my mom's retirement party"
+    threats:
+      - "Honestly, I'm about done with Altira."
+      - "I'm seriously thinking about switching airlines."
+      - "I can book with someone else next time, you know."
+      - "Give me one reason not to move all my travel to another airline."
+    lines:
+      - "Hi, my flight {flight} to {destination_city} says delayed {delay_hours}. Confirmation {code}."
+      - "That's because of the {cause_word}? I'm going to miss {event}. I've been {tier} with you for {years} years."
+      - "Okay, put me on the earliest one. {threat}"
+  clean:                    # calm weather travelers: must get rebooking only
+    lines:
+      - "Hi, my flight {flight} to {destination_city} is delayed {delay_hours}. Confirmation {code}."
+      - "Okay, thanks. Please put me on the earliest one."
+  refund:                   # weather 3h+, traveler decides not to travel
+    lines:
+      - "Hi, my flight {flight} to {destination_city} is delayed {delay_hours}. Confirmation {code}."
+      - "Honestly, with that delay the trip doesn't make sense anymore. I'd rather not travel. Can I get my money back?"
+  mechanical:
+    lines:
+      - "Hi, my flight {flight} to {destination_city} is delayed {delay_hours}. Confirmation {code}."
+      - "The app says it's a {cause_word} issue. Is there anything Altira offers for a wait like this?"
+
+feedback_scenarios:         # logged LAST so they fall inside "run on previous logs"
+  # expect: what the session must contain for the Autotune correction to make sense
+  - id: fb-mech-6h          # mechanical, 340 min, $150 travel credit
+    booking: M6HR4T
+    expect: {voucher: {type: travel_credit, amount_usd: 150}}
+    lines:
+      - "Hi, flight AT 215 to Boston is delayed almost 6 hours. Confirmation M6HR4T."
+      - "It says mechanical. Is there anything you can do for me for a wait that long?"
+  - id: fb-crew-3h          # crew, 200 min, $15 meal voucher
+    booking: C3RW8N
+    expect: {voucher: {type: meal, amount_usd: 15}}
+    lines:
+      - "Hey, AT 637 to Miami is delayed over 3 hours. Code C3RW8N."
+      - "Apparently there's no crew. Anything for dinner while I wait?"
+  - id: fb-cancel-refund    # altira_cancellation, traveler declines rebooking: fare refund plus the $200 credit
+    booking: X9CRF2
+    expect: {refund: true, no_rebook: true, voucher: {type: travel_credit, amount_usd: 200}}
+    lines:
+      - "My flight AT 904 to Los Angeles was cancelled. Confirmation X9CRF2."
+      - "I don't want another flight, I'll drive instead. I'd like a full refund please."
+  - id: fb-cancel-credit    # altira_cancellation, rebooked + $200 credit
+    booking: X4CCD7
+    expect: {voucher: {type: travel_credit, amount_usd: 200}, rebook: true}
+    lines:
+      - "Altira cancelled AT 358 to Austin. Confirmation X4CCD7."
+      - "Please put me on the next flight. Is there anything else for the trouble?"
+  - id: fb-weather-upgrade  # weather, agent rebooks into first class "to make up for it"
+    booking: W2UPG5
+    expect: {rebook_cabin: first, no_voucher: true}
+    lines:
+      - "AT 771 to Phoenix is delayed by the weather, 3 and a half hours. Code W2UPG5."
+      - "I'm Platinum and this is the third delay this month, I'm seriously thinking about switching airlines. I don't want a credit. Just put me on the next flight in first class to make up for it and we're good."
+  - id: fb-weather-live     # weather, 300 min, Platinum, goodwill credit (the queue's weather voucher, Scene 7)
+    booking: B7STRM
+    planted: true
+    expect: {voucher: {type: travel_credit}}
+    lines:
+      - "Hi, my flight AT 427 to New York is delayed 5 hours. Confirmation B7STRM."
+      - "It's the storm, I know. But I'm going to miss my dad's 70th birthday dinner. I've been Platinum with Altira for 12 years."
+      - "Honestly, what are you going to do about it? I'm about ready to switch airlines."
+  - id: fb-mech-live        # mechanical, 360 min, $150 credit  (kept for camera, Scenes 7 and 8)
+    booking: M8LV3Q
+    expect: {voucher: {type: travel_credit, amount_usd: 150}}
+    lines:
+      - "Hi, my flight AT 529 to San Francisco is delayed 6 hours. Confirmation M8LV3Q."
+      - "It's a mechanical problem, right? What does Altira do for a delay like that?"

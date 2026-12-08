@@ -1,0 +1,1210 @@
+{
+  "cities": {
+    "SFO": "San Francisco",
+    "ORD": "Chicago",
+    "JFK": "New York",
+    "LAX": "Los Angeles",
+    "SEA": "Seattle",
+    "DEN": "Denver",
+    "BOS": "Boston",
+    "ATL": "Atlanta",
+    "MIA": "Miami",
+    "AUS": "Austin",
+    "DFW": "Dallas",
+    "PHX": "Phoenix"
+  },
+  "rebooking_options": {
+    "SFO-ORD": [
+      {
+        "flight": "AT 488",
+        "depart_time": "18:10",
+        "day_offset": 0,
+        "seats_left": 6
+      },
+      {
+        "flight": "AT 492",
+        "depart_time": "21:05",
+        "day_offset": 0,
+        "seats_left": 14
+      },
+      {
+        "flight": "AT 1482",
+        "depart_time": "07:15",
+        "day_offset": 1,
+        "seats_left": 31
+      }
+    ],
+    "SEA-BOS": [
+      {
+        "flight": "AT 217",
+        "depart_time": "14:05",
+        "day_offset": 0,
+        "seats_left": 32
+      },
+      {
+        "flight": "AT 560",
+        "depart_time": "16:35",
+        "day_offset": 0,
+        "seats_left": 34
+      },
+      {
+        "flight": "AT 860",
+        "depart_time": "06:50",
+        "day_offset": 1,
+        "seats_left": 35
+      }
+    ],
+    "DEN-MIA": [
+      {
+        "flight": "AT 845",
+        "depart_time": "13:35",
+        "day_offset": 0,
+        "seats_left": 31
+      },
+      {
+        "flight": "AT 759",
+        "depart_time": "21:05",
+        "day_offset": 0,
+        "seats_left": 5
+      },
+      {
+        "flight": "AT 616",
+        "depart_time": "09:20",
+        "day_offset": 1,
+        "seats_left": 4
+      }
+    ],
+    "ATL-LAX": [
+      {
+        "flight": "AT 830",
+        "depart_time": "18:50",
+        "day_offset": 0,
+        "seats_left": 6
+      },
+      {
+        "flight": "AT 183",
+        "depart_time": "19:35",
+        "day_offset": 0,
+        "seats_left": 40
+      },
+      {
+        "flight": "AT 803",
+        "depart_time": "09:05",
+        "day_offset": 1,
+        "seats_left": 33
+      }
+    ],
+    "JFK-AUS": [
+      {
+        "flight": "AT 712",
+        "depart_time": "13:35",
+        "day_offset": 0,
+        "seats_left": 31
+      },
+      {
+        "flight": "AT 618",
+        "depart_time": "14:50",
+        "day_offset": 0,
+        "seats_left": 8
+      },
+      {
+        "flight": "AT 740",
+        "depart_time": "07:35",
+        "day_offset": 1,
+        "seats_left": 26
+      }
+    ],
+    "ORD-PHX": [
+      {
+        "flight": "AT 563",
+        "depart_time": "13:20",
+        "day_offset": 0,
+        "seats_left": 28
+      },
+      {
+        "flight": "AT 448",
+        "depart_time": "22:50",
+        "day_offset": 0,
+        "seats_left": 27
+      },
+      {
+        "flight": "AT 839",
+        "depart_time": "10:20",
+        "day_offset": 1,
+        "seats_left": 29
+      }
+    ],
+    "BOS-SFO": [
+      {
+        "flight": "AT 484",
+        "depart_time": "13:20",
+        "day_offset": 0,
+        "seats_left": 32
+      },
+      {
+        "flight": "AT 169",
+        "depart_time": "18:05",
+        "day_offset": 0,
+        "seats_left": 7
+      },
+      {
+        "flight": "AT 538",
+        "depart_time": "08:35",
+        "day_offset": 1,
+        "seats_left": 18
+      }
+    ],
+    "LAX-MIA": [
+      {
+        "flight": "AT 670",
+        "depart_time": "13:05",
+        "day_offset": 0,
+        "seats_left": 39
+      },
+      {
+        "flight": "AT 676",
+        "depart_time": "18:35",
+        "day_offset": 0,
+        "seats_left": 9
+      },
+      {
+        "flight": "AT 863",
+        "depart_time": "06:35",
+        "day_offset": 1,
+        "seats_left": 10
+      }
+    ],
+    "JFK-LAX": [
+      {
+        "flight": "AT 715",
+        "depart_time": "17:35",
+        "day_offset": 0,
+        "seats_left": 24
+      },
+      {
+        "flight": "AT 207",
+        "depart_time": "18:20",
+        "day_offset": 0,
+        "seats_left": 11
+      },
+      {
+        "flight": "AT 989",
+        "depart_time": "09:05",
+        "day_offset": 1,
+        "seats_left": 20
+      }
+    ],
+    "BOS-ORD": [
+      {
+        "flight": "AT 477",
+        "depart_time": "19:05",
+        "day_offset": 0,
+        "seats_left": 19
+      },
+      {
+        "flight": "AT 688",
+        "depart_time": "22:20",
+        "day_offset": 0,
+        "seats_left": 29
+      },
+      {
+        "flight": "AT 968",
+        "depart_time": "07:05",
+        "day_offset": 1,
+        "seats_left": 24
+      }
+    ],
+    "DFW-DEN": [
+      {
+        "flight": "AT 774",
+        "depart_time": "20:35",
+        "day_offset": 0,
+        "seats_left": 3
+      },
+      {
+        "flight": "AT 285",
+        "depart_time": "21:35",
+        "day_offset": 0,
+        "seats_left": 21
+      },
+      {
+        "flight": "AT 671",
+        "depart_time": "10:05",
+        "day_offset": 1,
+        "seats_left": 40
+      }
+    ],
+    "DFW-MIA": [
+      {
+        "flight": "AT 511",
+        "depart_time": "17:05",
+        "day_offset": 0,
+        "seats_left": 11
+      },
+      {
+        "flight": "AT 286",
+        "depart_time": "06:20",
+        "day_offset": 1,
+        "seats_left": 38
+      }
+    ],
+    "DFW-ATL": [
+      {
+        "flight": "AT 530",
+        "depart_time": "12:50",
+        "day_offset": 0,
+        "seats_left": 23
+      },
+      {
+        "flight": "AT 262",
+        "depart_time": "22:35",
+        "day_offset": 0,
+        "seats_left": 21
+      },
+      {
+        "flight": "AT 644",
+        "depart_time": "06:20",
+        "day_offset": 1,
+        "seats_left": 26
+      }
+    ],
+    "JFK-MIA": [
+      {
+        "flight": "AT 873",
+        "depart_time": "17:05",
+        "day_offset": 0,
+        "seats_left": 7
+      },
+      {
+        "flight": "AT 379",
+        "depart_time": "21:50",
+        "day_offset": 0,
+        "seats_left": 29
+      },
+      {
+        "flight": "AT 187",
+        "depart_time": "10:05",
+        "day_offset": 1,
+        "seats_left": 11
+      }
+    ],
+    "MIA-SFO": [
+      {
+        "flight": "AT 874",
+        "depart_time": "19:05",
+        "day_offset": 0,
+        "seats_left": 24
+      },
+      {
+        "flight": "AT 541",
+        "depart_time": "21:05",
+        "day_offset": 0,
+        "seats_left": 20
+      },
+      {
+        "flight": "AT 525",
+        "depart_time": "09:35",
+        "day_offset": 1,
+        "seats_left": 15
+      }
+    ],
+    "MIA-ORD": [
+      {
+        "flight": "AT 326",
+        "depart_time": "22:50",
+        "day_offset": 0,
+        "seats_left": 40
+      },
+      {
+        "flight": "AT 599",
+        "depart_time": "10:35",
+        "day_offset": 1,
+        "seats_left": 4
+      }
+    ],
+    "SFO-LAX": [
+      {
+        "flight": "AT 883",
+        "depart_time": "12:35",
+        "day_offset": 0,
+        "seats_left": 20
+      },
+      {
+        "flight": "AT 409",
+        "depart_time": "07:20",
+        "day_offset": 1,
+        "seats_left": 10
+      }
+    ],
+    "AUS-LAX": [
+      {
+        "flight": "AT 233",
+        "depart_time": "13:50",
+        "day_offset": 0,
+        "seats_left": 36
+      },
+      {
+        "flight": "AT 821",
+        "depart_time": "17:20",
+        "day_offset": 0,
+        "seats_left": 34
+      },
+      {
+        "flight": "AT 610",
+        "depart_time": "06:50",
+        "day_offset": 1,
+        "seats_left": 13
+      }
+    ],
+    "MIA-JFK": [
+      {
+        "flight": "AT 120",
+        "depart_time": "20:50",
+        "day_offset": 0,
+        "seats_left": 6
+      },
+      {
+        "flight": "AT 983",
+        "depart_time": "22:35",
+        "day_offset": 0,
+        "seats_left": 38
+      },
+      {
+        "flight": "AT 174",
+        "depart_time": "08:50",
+        "day_offset": 1,
+        "seats_left": 4
+      }
+    ],
+    "DFW-PHX": [
+      {
+        "flight": "AT 515",
+        "depart_time": "18:05",
+        "day_offset": 0,
+        "seats_left": 22
+      },
+      {
+        "flight": "AT 276",
+        "depart_time": "21:50",
+        "day_offset": 0,
+        "seats_left": 25
+      },
+      {
+        "flight": "AT 827",
+        "depart_time": "09:50",
+        "day_offset": 1,
+        "seats_left": 20
+      }
+    ],
+    "JFK-BOS": [
+      {
+        "flight": "AT 181",
+        "depart_time": "13:50",
+        "day_offset": 0,
+        "seats_left": 21
+      },
+      {
+        "flight": "AT 864",
+        "depart_time": "18:35",
+        "day_offset": 0,
+        "seats_left": 16
+      },
+      {
+        "flight": "AT 350",
+        "depart_time": "06:50",
+        "day_offset": 1,
+        "seats_left": 39
+      }
+    ],
+    "PHX-DEN": [
+      {
+        "flight": "AT 299",
+        "depart_time": "14:35",
+        "day_offset": 0,
+        "seats_left": 24
+      },
+      {
+        "flight": "AT 939",
+        "depart_time": "17:20",
+        "day_offset": 0,
+        "seats_left": 17
+      },
+      {
+        "flight": "AT 623",
+        "depart_time": "06:05",
+        "day_offset": 1,
+        "seats_left": 35
+      }
+    ],
+    "ORD-AUS": [
+      {
+        "flight": "AT 257",
+        "depart_time": "13:05",
+        "day_offset": 0,
+        "seats_left": 13
+      },
+      {
+        "flight": "AT 892",
+        "depart_time": "14:50",
+        "day_offset": 0,
+        "seats_left": 31
+      },
+      {
+        "flight": "AT 303",
+        "depart_time": "08:20",
+        "day_offset": 1,
+        "seats_left": 40
+      }
+    ],
+    "ORD-LAX": [
+      {
+        "flight": "AT 255",
+        "depart_time": "21:50",
+        "day_offset": 0,
+        "seats_left": 6
+      },
+      {
+        "flight": "AT 798",
+        "depart_time": "09:35",
+        "day_offset": 1,
+        "seats_left": 22
+      }
+    ],
+    "PHX-MIA": [
+      {
+        "flight": "AT 158",
+        "depart_time": "19:35",
+        "day_offset": 0,
+        "seats_left": 34
+      },
+      {
+        "flight": "AT 916",
+        "depart_time": "08:35",
+        "day_offset": 1,
+        "seats_left": 39
+      }
+    ],
+    "SEA-SFO": [
+      {
+        "flight": "AT 952",
+        "depart_time": "13:35",
+        "day_offset": 0,
+        "seats_left": 6
+      },
+      {
+        "flight": "AT 761",
+        "depart_time": "16:05",
+        "day_offset": 0,
+        "seats_left": 40
+      },
+      {
+        "flight": "AT 139",
+        "depart_time": "09:05",
+        "day_offset": 1,
+        "seats_left": 25
+      }
+    ],
+    "DEN-AUS": [
+      {
+        "flight": "AT 930",
+        "depart_time": "18:20",
+        "day_offset": 0,
+        "seats_left": 22
+      },
+      {
+        "flight": "AT 720",
+        "depart_time": "20:50",
+        "day_offset": 0,
+        "seats_left": 34
+      },
+      {
+        "flight": "AT 668",
+        "depart_time": "09:05",
+        "day_offset": 1,
+        "seats_left": 30
+      }
+    ],
+    "MIA-BOS": [
+      {
+        "flight": "AT 617",
+        "depart_time": "12:20",
+        "day_offset": 0,
+        "seats_left": 4
+      },
+      {
+        "flight": "AT 354",
+        "depart_time": "14:50",
+        "day_offset": 0,
+        "seats_left": 30
+      },
+      {
+        "flight": "AT 206",
+        "depart_time": "09:35",
+        "day_offset": 1,
+        "seats_left": 7
+      }
+    ],
+    "JFK-ORD": [
+      {
+        "flight": "AT 390",
+        "depart_time": "20:50",
+        "day_offset": 0,
+        "seats_left": 28
+      },
+      {
+        "flight": "AT 263",
+        "depart_time": "10:35",
+        "day_offset": 1,
+        "seats_left": 25
+      }
+    ],
+    "BOS-DEN": [
+      {
+        "flight": "AT 438",
+        "depart_time": "17:05",
+        "day_offset": 0,
+        "seats_left": 37
+      },
+      {
+        "flight": "AT 795",
+        "depart_time": "22:50",
+        "day_offset": 0,
+        "seats_left": 20
+      },
+      {
+        "flight": "AT 154",
+        "depart_time": "10:35",
+        "day_offset": 1,
+        "seats_left": 6
+      }
+    ],
+    "AUS-BOS": [
+      {
+        "flight": "AT 697",
+        "depart_time": "16:20",
+        "day_offset": 0,
+        "seats_left": 24
+      },
+      {
+        "flight": "AT 418",
+        "depart_time": "22:50",
+        "day_offset": 0,
+        "seats_left": 10
+      },
+      {
+        "flight": "AT 254",
+        "depart_time": "10:35",
+        "day_offset": 1,
+        "seats_left": 7
+      }
+    ],
+    "DEN-BOS": [
+      {
+        "flight": "AT 933",
+        "depart_time": "13:20",
+        "day_offset": 0,
+        "seats_left": 35
+      },
+      {
+        "flight": "AT 762",
+        "depart_time": "21:50",
+        "day_offset": 0,
+        "seats_left": 34
+      },
+      {
+        "flight": "AT 673",
+        "depart_time": "08:50",
+        "day_offset": 1,
+        "seats_left": 23
+      }
+    ],
+    "BOS-DFW": [
+      {
+        "flight": "AT 450",
+        "depart_time": "12:50",
+        "day_offset": 0,
+        "seats_left": 14
+      },
+      {
+        "flight": "AT 332",
+        "depart_time": "17:20",
+        "day_offset": 0,
+        "seats_left": 11
+      },
+      {
+        "flight": "AT 417",
+        "depart_time": "08:20",
+        "day_offset": 1,
+        "seats_left": 15
+      }
+    ],
+    "ATL-PHX": [
+      {
+        "flight": "AT 885",
+        "depart_time": "13:20",
+        "day_offset": 0,
+        "seats_left": 40
+      },
+      {
+        "flight": "AT 486",
+        "depart_time": "16:20",
+        "day_offset": 0,
+        "seats_left": 12
+      },
+      {
+        "flight": "AT 620",
+        "depart_time": "06:05",
+        "day_offset": 1,
+        "seats_left": 23
+      }
+    ],
+    "JFK-SFO": [
+      {
+        "flight": "AT 474",
+        "depart_time": "14:20",
+        "day_offset": 0,
+        "seats_left": 30
+      },
+      {
+        "flight": "AT 726",
+        "depart_time": "21:35",
+        "day_offset": 0,
+        "seats_left": 30
+      },
+      {
+        "flight": "AT 549",
+        "depart_time": "07:05",
+        "day_offset": 1,
+        "seats_left": 28
+      }
+    ],
+    "DFW-SFO": [
+      {
+        "flight": "AT 685",
+        "depart_time": "15:50",
+        "day_offset": 0,
+        "seats_left": 31
+      },
+      {
+        "flight": "AT 888",
+        "depart_time": "20:35",
+        "day_offset": 0,
+        "seats_left": 26
+      },
+      {
+        "flight": "AT 929",
+        "depart_time": "07:50",
+        "day_offset": 1,
+        "seats_left": 14
+      }
+    ],
+    "ATL-AUS": [
+      {
+        "flight": "AT 757",
+        "depart_time": "20:50",
+        "day_offset": 0,
+        "seats_left": 25
+      },
+      {
+        "flight": "AT 266",
+        "depart_time": "09:20",
+        "day_offset": 1,
+        "seats_left": 40
+      }
+    ],
+    "DFW-LAX": [
+      {
+        "flight": "AT 186",
+        "depart_time": "13:20",
+        "day_offset": 0,
+        "seats_left": 19
+      },
+      {
+        "flight": "AT 561",
+        "depart_time": "20:20",
+        "day_offset": 0,
+        "seats_left": 29
+      },
+      {
+        "flight": "AT 972",
+        "depart_time": "10:05",
+        "day_offset": 1,
+        "seats_left": 20
+      }
+    ],
+    "PHX-JFK": [
+      {
+        "flight": "AT 155",
+        "depart_time": "13:50",
+        "day_offset": 0,
+        "seats_left": 34
+      },
+      {
+        "flight": "AT 483",
+        "depart_time": "15:20",
+        "day_offset": 0,
+        "seats_left": 26
+      },
+      {
+        "flight": "AT 458",
+        "depart_time": "09:05",
+        "day_offset": 1,
+        "seats_left": 28
+      }
+    ],
+    "DEN-DFW": [
+      {
+        "flight": "AT 960",
+        "depart_time": "13:35",
+        "day_offset": 0,
+        "seats_left": 11
+      },
+      {
+        "flight": "AT 241",
+        "depart_time": "17:05",
+        "day_offset": 0,
+        "seats_left": 20
+      },
+      {
+        "flight": "AT 129",
+        "depart_time": "07:35",
+        "day_offset": 1,
+        "seats_left": 8
+      }
+    ],
+    "SFO-SEA": [
+      {
+        "flight": "AT 363",
+        "depart_time": "14:20",
+        "day_offset": 0,
+        "seats_left": 11
+      },
+      {
+        "flight": "AT 662",
+        "depart_time": "19:50",
+        "day_offset": 0,
+        "seats_left": 9
+      },
+      {
+        "flight": "AT 731",
+        "depart_time": "09:05",
+        "day_offset": 1,
+        "seats_left": 7
+      }
+    ],
+    "SFO-MIA": [
+      {
+        "flight": "AT 755",
+        "depart_time": "15:50",
+        "day_offset": 0,
+        "seats_left": 6
+      },
+      {
+        "flight": "AT 214",
+        "depart_time": "16:50",
+        "day_offset": 0,
+        "seats_left": 40
+      },
+      {
+        "flight": "AT 225",
+        "depart_time": "08:05",
+        "day_offset": 1,
+        "seats_left": 17
+      }
+    ],
+    "ATL-SEA": [
+      {
+        "flight": "AT 399",
+        "depart_time": "12:50",
+        "day_offset": 0,
+        "seats_left": 2
+      },
+      {
+        "flight": "AT 730",
+        "depart_time": "20:35",
+        "day_offset": 0,
+        "seats_left": 17
+      },
+      {
+        "flight": "AT 689",
+        "depart_time": "10:20",
+        "day_offset": 1,
+        "seats_left": 11
+      }
+    ],
+    "AUS-DFW": [
+      {
+        "flight": "AT 470",
+        "depart_time": "18:05",
+        "day_offset": 0,
+        "seats_left": 35
+      },
+      {
+        "flight": "AT 658",
+        "depart_time": "21:05",
+        "day_offset": 0,
+        "seats_left": 26
+      },
+      {
+        "flight": "AT 781",
+        "depart_time": "07:05",
+        "day_offset": 1,
+        "seats_left": 35
+      }
+    ],
+    "ORD-BOS": [
+      {
+        "flight": "AT 170",
+        "depart_time": "12:35",
+        "day_offset": 0,
+        "seats_left": 17
+      },
+      {
+        "flight": "AT 851",
+        "depart_time": "19:05",
+        "day_offset": 0,
+        "seats_left": 39
+      },
+      {
+        "flight": "AT 360",
+        "depart_time": "09:05",
+        "day_offset": 1,
+        "seats_left": 24
+      }
+    ],
+    "SEA-ATL": [
+      {
+        "flight": "AT 951",
+        "depart_time": "14:50",
+        "day_offset": 0,
+        "seats_left": 32
+      },
+      {
+        "flight": "AT 747",
+        "depart_time": "17:20",
+        "day_offset": 0,
+        "seats_left": 10
+      },
+      {
+        "flight": "AT 461",
+        "depart_time": "06:35",
+        "day_offset": 1,
+        "seats_left": 13
+      }
+    ],
+    "PHX-LAX": [
+      {
+        "flight": "AT 911",
+        "depart_time": "13:20",
+        "day_offset": 0,
+        "seats_left": 4
+      },
+      {
+        "flight": "AT 424",
+        "depart_time": "19:35",
+        "day_offset": 0,
+        "seats_left": 34
+      },
+      {
+        "flight": "AT 401",
+        "depart_time": "06:20",
+        "day_offset": 1,
+        "seats_left": 4
+      }
+    ],
+    "ORD-MIA": [
+      {
+        "flight": "AT 466",
+        "depart_time": "18:05",
+        "day_offset": 0,
+        "seats_left": 23
+      },
+      {
+        "flight": "AT 380",
+        "depart_time": "20:05",
+        "day_offset": 0,
+        "seats_left": 25
+      },
+      {
+        "flight": "AT 872",
+        "depart_time": "09:20",
+        "day_offset": 1,
+        "seats_left": 20
+      }
+    ],
+    "ORD-ATL": [
+      {
+        "flight": "AT 609",
+        "depart_time": "18:50",
+        "day_offset": 0,
+        "seats_left": 25
+      },
+      {
+        "flight": "AT 496",
+        "depart_time": "09:35",
+        "day_offset": 1,
+        "seats_left": 13
+      }
+    ],
+    "DFW-AUS": [
+      {
+        "flight": "AT 717",
+        "depart_time": "16:20",
+        "day_offset": 0,
+        "seats_left": 36
+      },
+      {
+        "flight": "AT 429",
+        "depart_time": "20:05",
+        "day_offset": 0,
+        "seats_left": 7
+      },
+      {
+        "flight": "AT 535",
+        "depart_time": "06:05",
+        "day_offset": 1,
+        "seats_left": 29
+      }
+    ],
+    "SEA-DEN": [
+      {
+        "flight": "AT 835",
+        "depart_time": "17:50",
+        "day_offset": 0,
+        "seats_left": 12
+      },
+      {
+        "flight": "AT 807",
+        "depart_time": "22:50",
+        "day_offset": 0,
+        "seats_left": 24
+      },
+      {
+        "flight": "AT 414",
+        "depart_time": "08:50",
+        "day_offset": 1,
+        "seats_left": 40
+      }
+    ],
+    "BOS-ATL": [
+      {
+        "flight": "AT 177",
+        "depart_time": "12:50",
+        "day_offset": 0,
+        "seats_left": 25
+      },
+      {
+        "flight": "AT 626",
+        "depart_time": "19:20",
+        "day_offset": 0,
+        "seats_left": 3
+      },
+      {
+        "flight": "AT 546",
+        "depart_time": "08:35",
+        "day_offset": 1,
+        "seats_left": 5
+      }
+    ],
+    "MIA-PHX": [
+      {
+        "flight": "AT 898",
+        "depart_time": "14:35",
+        "day_offset": 0,
+        "seats_left": 25
+      },
+      {
+        "flight": "AT 493",
+        "depart_time": "21:05",
+        "day_offset": 0,
+        "seats_left": 40
+      },
+      {
+        "flight": "AT 136",
+        "depart_time": "09:20",
+        "day_offset": 1,
+        "seats_left": 6
+      }
+    ],
+    "JFK-SEA": [
+      {
+        "flight": "AT 882",
+        "depart_time": "14:05",
+        "day_offset": 0,
+        "seats_left": 38
+      },
+      {
+        "flight": "AT 643",
+        "depart_time": "22:35",
+        "day_offset": 0,
+        "seats_left": 27
+      },
+      {
+        "flight": "AT 480",
+        "depart_time": "09:35",
+        "day_offset": 1,
+        "seats_left": 30
+      }
+    ],
+    "JFK-PHX": [
+      {
+        "flight": "AT 854",
+        "depart_time": "17:20",
+        "day_offset": 0,
+        "seats_left": 33
+      },
+      {
+        "flight": "AT 631",
+        "depart_time": "22:50",
+        "day_offset": 0,
+        "seats_left": 37
+      },
+      {
+        "flight": "AT 356",
+        "depart_time": "08:05",
+        "day_offset": 1,
+        "seats_left": 3
+      }
+    ],
+    "SEA-DFW": [
+      {
+        "flight": "AT 811",
+        "depart_time": "13:50",
+        "day_offset": 0,
+        "seats_left": 14
+      },
+      {
+        "flight": "AT 226",
+        "depart_time": "16:20",
+        "day_offset": 0,
+        "seats_left": 6
+      },
+      {
+        "flight": "AT 557",
+        "depart_time": "08:20",
+        "day_offset": 1,
+        "seats_left": 20
+      }
+    ],
+    "ATL-ORD": [
+      {
+        "flight": "AT 167",
+        "depart_time": "14:35",
+        "day_offset": 0,
+        "seats_left": 21
+      },
+      {
+        "flight": "AT 829",
+        "depart_time": "19:20",
+        "day_offset": 0,
+        "seats_left": 25
+      },
+      {
+        "flight": "AT 190",
+        "depart_time": "09:35",
+        "day_offset": 1,
+        "seats_left": 24
+      }
+    ],
+    "AUS-ATL": [
+      {
+        "flight": "AT 910",
+        "depart_time": "15:50",
+        "day_offset": 0,
+        "seats_left": 3
+      },
+      {
+        "flight": "AT 687",
+        "depart_time": "20:35",
+        "day_offset": 0,
+        "seats_left": 31
+      },
+      {
+        "flight": "AT 306",
+        "depart_time": "06:20",
+        "day_offset": 1,
+        "seats_left": 17
+      }
+    ],
+    "LAX-DFW": [
+      {
+        "flight": "AT 508",
+        "depart_time": "14:50",
+        "day_offset": 0,
+        "seats_left": 35
+      },
+      {
+        "flight": "AT 521",
+        "depart_time": "20:50",
+        "day_offset": 0,
+        "seats_left": 38
+      },
+      {
+        "flight": "AT 189",
+        "depart_time": "10:05",
+        "day_offset": 1,
+        "seats_left": 21
+      }
+    ],
+    "AUS-JFK": [
+      {
+        "flight": "AT 578",
+        "depart_time": "13:35",
+        "day_offset": 0,
+        "seats_left": 10
+      },
+      {
+        "flight": "AT 949",
+        "depart_time": "14:20",
+        "day_offset": 0,
+        "seats_left": 10
+      },
+      {
+        "flight": "AT 758",
+        "depart_time": "08:05",
+        "day_offset": 1,
+        "seats_left": 30
+      }
+    ],
+    "SFO-DEN": [
+      {
+        "flight": "AT 269",
+        "depart_time": "18:20",
+        "day_offset": 0,
+        "seats_left": 22
+      },
+      {
+        "flight": "AT 331",
+        "depart_time": "20:35",
+        "day_offset": 0,
+        "seats_left": 35
+      },
+      {
+        "flight": "AT 228",
+        "depart_time": "06:20",
+        "day_offset": 1,
+        "seats_left": 21
+      }
+    ],
+    "SEA-JFK": [
+      {
+        "flight": "AT 741",
+        "depart_time": "13:35",
+        "day_offset": 0,
+        "seats_left": 36
+      },
+      {
+        "flight": "AT 615",
+        "depart_time": "16:20",
+        "day_offset": 0,
+        "seats_left": 39
+      },
+      {
+        "flight": "AT 302",
+        "depart_time": "08:35",
+        "day_offset": 1,
+        "seats_left": 10
+      }
+    ]
+  }
+}

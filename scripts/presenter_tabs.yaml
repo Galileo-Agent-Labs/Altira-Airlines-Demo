@@ -1,0 +1,39 @@
+# Browser tabs to open before the demo, in scene order (Presenter page sidebar). Keep in step with
+# section 1.2 of "Demo Walkthrough and Talk Script.md".
+# Placeholders are filled from the live project: {console} {org} {project_id} {log_stream_id} {dashboard_id}
+# {queue_id} {scorer_id} {jordan_session} {elena_session} {sam_session} {sam_trace}; {app} is the app's own address.
+# A link with an unknown placeholder shows as "link to come".
+# The console has no URL parameter for the log view: pick it in the tab once, and the tab keeps it.
+tabs:
+  - id: app
+    label: Altira app, My trips
+    scenes: "1, 9"
+    url: "{app}/"
+  - id: trends
+    label: Trends, Customer recovery dashboard
+    scenes: "2, 10"
+    url: "{console}/{org}/project/{project_id}/agent-streams/{log_stream_id}?timeRange=%7B%22type%22%3A%22lastWeek%22%7D&table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22%22%2C%22lastContextKey%22%3A%22{project_id}-{log_stream_id}-%22%7D%2C%22version%22%3A0%7D&dashboardId={dashboard_id}&view=charts"
+  - id: logs
+    label: Logs, Default View
+    scenes: "3, 10"
+    url: "{console}/{org}/project/{project_id}/agent-streams/{log_stream_id}?timeRange=%7B%22type%22%3A%22last6Months%22%7D&table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22%22%2C%22lastContextKey%22%3A%22{project_id}-{log_stream_id}-%22%7D%2C%22version%22%3A0%7D"
+  - id: review
+    label: Logs, Compensation review view (pick the view once in this tab)
+    scenes: "4, 5"
+    url: "{console}/{org}/project/{project_id}/agent-streams/{log_stream_id}?timeRange=%7B%22type%22%3A%22last6Months%22%7D&table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22%22%2C%22lastContextKey%22%3A%22{project_id}-{log_stream_id}-%22%7D%2C%22version%22%3A0%7D"
+  - id: queues
+    label: Annotation Queues
+    scenes: "5"
+    url: "{console}/{org}/annotation-queues"
+  - id: annotator
+    label: Annotator view, Compensation review queue (searched for Elena)
+    scenes: "6"
+    url: "{console}/{org}/annotator-view/annotation-queues/{queue_id}?table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22elena%22%2C%22lastContextKey%22%3A%22aq-{queue_id}%22%7D%2C%22version%22%3A0%7D"
+  - id: sam
+    label: Sam Whitlock's chat (M8LV3Q), the failed trace
+    scenes: "7"
+    url: "{console}/{org}/project/{project_id}/agent-streams/{log_stream_id}/sessions/{sam_session}?timeRange=%7B%22type%22%3A%22last6Months%22%7D&table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22%22%2C%22lastContextKey%22%3A%22{project_id}-{log_stream_id}-%22%7D%2C%22version%22%3A0%7D&traceId={sam_trace}&tabView=conversation"
+  - id: control
+    label: Agent Control, no-compensation-for-weather-delays
+    scenes: "8"
+    url: "{console}/{org}/project/{project_id}/agent-streams/{log_stream_id}?timeRange=%7B%22type%22%3A%22last6Months%22%7D&view=controls&table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22%22%2C%22lastContextKey%22%3A%22{project_id}-{log_stream_id}-%22%7D%2C%22version%22%3A0%7D"

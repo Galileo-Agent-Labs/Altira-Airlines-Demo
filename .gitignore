@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+secrets/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/.next/
+frontend/out/
+runs/
+Transcript_*
+.DS_Store
+~$*
