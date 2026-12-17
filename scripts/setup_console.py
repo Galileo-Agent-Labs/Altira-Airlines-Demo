@@ -3,24 +3,28 @@
 
 Creates or reuses: the project and log stream, the preset evaluators (Tone,
 Action completion, Tool error), the custom On topic judge (the code-based
-Conversation outcome evaluator only with --code-metric), and the guardrail "No compensation for
-weather delays" (deny list = weather, action Steer), bound to the log stream
-switched off, and the "Customer recovery" trends view (vouchers, voucher value,
-traveler outcomes, guardrail steers, the evaluators).
+Conversation outcome evaluator only with --code-metric), the two guardrails, both bound to the log
+stream switched off, and the "Customer recovery" trends view (vouchers, voucher value, traveler
+outcomes, guardrail steers, the evaluators).
+
+The guardrails (action Steer; turning one on turns the other off):
+  - "Compensation policy guardrail", the Scene 9 one: the Eval-G1 evaluator from Eval Tuner
+    (LUNA_EVALUATOR_NAME) on the voucher_check step. The evaluator is registered by hand for the whole
+    org; if it is missing this guardrail is skipped with a warning.
+  - "No compensation for weather delays", the fallback: deny list = weather on the disruption cause.
+
+The app (local or hosted on Railway) re-reads its stream's guardrails every few seconds, so
+switching one on in the console needs no redeploy.
 
 Usage:
     .venv/bin/python scripts/setup_console.py [--project "Altira Assist"] [--stream production]
                                               [--dry-run] [--guardrail off|on] [--values weather,atc]
+                                              [--guardrail-evaluator luna|list|llm]
                                               [--only metrics,annotation,guardrail,dashboard]
                                               [--rebuild-dashboard]
 
-Flip just the guardrail (Scene 9 rehearsal):
+Switch the Scene 9 guardrail on (rehearsal), then check it with scripts/guardrail_probe.py:
     .venv/bin/python scripts/setup_console.py --only guardrail --guardrail on
-
-The Scene 9 guardrail "Compensation policy guardrail" is a second control backed by the Luna Studio
-evaluator (the list one stays as a fallback; turning one on turns the other off). Create it, switched off:
-    .venv/bin/python scripts/setup_console.py --only guardrail --guardrail-evaluator luna --scorer voucher-policy-guard-v1
-then check it with scripts/guardrail_probe.py (add --guardrail on first).
 """
 from __future__ import annotations
 
@@ -86,10 +90,10 @@ MODEL_STEER_MESSAGE = (
 
 # Which evaluator decides: the built-in list on disruption_cause, the voucher judge (galileo.llm),
 # or the Luna evaluator fine-tuned from it in Luna Studio (galileo.luna).
-GUARDRAIL_EVALUATOR = config.env("GUARDRAIL_EVALUATOR", "list")
-VOUCHER_JUDGE = config.env("VOUCHER_JUDGE_NAME", "voucher-policy-judge")
+GUARDRAIL_EVALUATOR = config.env("GUARDRAIL_EVALUATOR", "luna")
+VOUCHER_JUDGE = config.env("VOUCHER_JUDGE_NAME", "Compensation Policy - voucher")
 VOUCHER_JUDGE_PROMPT = ROOT / "luna" / "judge_prompt.txt"
-LUNA_EVALUATOR = config.env("LUNA_EVALUATOR_NAME", "voucher-policy-guard-v1")
+LUNA_EVALUATOR = config.env("LUNA_EVALUATOR_NAME", "compensation-policy-voucher-g1")
 MODEL_EVALUATORS = {"llm": "galileo.llm", "luna": "galileo.luna"}
 
 
@@ -126,7 +130,7 @@ def guardrail_definition(
         cfg: dict[str, Any] = {
             "scorer_id": scorer_id,
             "scorer_label": scorer,
-            "threshold": float(config.env_float("GUARDRAIL_THRESHOLD", 0.5)),
+            "threshold": float(config.env_float("GUARDRAIL_THRESHOLD", 0.25)),
             "operator": config.env("GUARDRAIL_OPERATOR", "gte"),
             "payload_field": "input",
         }
@@ -135,16 +139,21 @@ def guardrail_definition(
         description = (f"{MODEL_GUARDRAIL_TITLE}. Applies to every voucher the agent issues. The '{scorer}' "
                        "evaluator, trained on Altira's compensation policy, checks the voucher type and amount "
                        "against the disruption cause and delay from the booking record, not the agent's story.")
-        # The whole step input (sorted-key JSON) is what the evaluator was trained on.
-        condition = {"selector": {"path": "input"}, "evaluator": {"name": MODEL_EVALUATORS[evaluator], "config": cfg}}
+        # luna: the voucher_check LLM step at stage post (input = booking facts, output = voucher), the pair the
+        # evaluator was trained on. llm: the issue_voucher tool step's policy_check field at stage pre.
+        path = "*" if evaluator == "luna" else "input.policy_check"
+        condition = {"selector": {"path": path}, "evaluator": {"name": MODEL_EVALUATORS[evaluator], "config": cfg}}
         message = MODEL_STEER_MESSAGE
-    # Model evaluators error when the server runs them on this stack; the app's SDK runs them with its own key.
-    execution = config.env("GUARDRAIL_EXECUTION") or ("server" if evaluator == "list" else "sdk")
+    # galileo.llm runs in the app's SDK. galileo.luna runs on the server: the API has no /scorers/invoke
+    # route for SDK-side Luna.
+    execution = config.env("GUARDRAIL_EXECUTION") or ("sdk" if evaluator == "llm" else "server")
+    scope = ({"step_types": ["llm"], "step_names": ["voucher_check"], "stages": ["post"]} if evaluator == "luna"
+             else {"step_types": ["tool"], "step_names": ["issue_voucher"], "stages": ["pre"]})
     return {
         "description": description,
         "enabled": True,
         "execution": execution,
-        "scope": {"step_types": ["tool"], "step_names": ["issue_voucher"], "stages": ["pre"]},
+        "scope": scope,
         "condition": condition,
         "action": {"decision": "steer", "steering_context": {"message": message}},
         "tags": ["altira-assist", "compensation"],
@@ -374,6 +383,30 @@ def ensure_guardrail(log_stream_id: str | None, values: list[str], enabled: bool
     return f"{status}; bound to the stream, {'ON' if enabled else 'off'}{note}"
 
 
+def ensure_guardrails(log_stream_id: str | None, values: list[str], on: bool, dry_run: bool,
+                      evaluator: str = "luna", scorer: str | None = None) -> list[tuple[str, str, str]]:
+    """Create both demo guardrails, the list one and the Eval-G1 one, so either can be switched on in the
+    console. Only `evaluator`'s guardrail is turned on, and only when `on`. Returns (level, label, message);
+    a missing Eval-G1 evaluator is a warning unless it was the one asked for."""
+    wanted = ["list", "luna"] + ([evaluator] if evaluator not in ("list", "luna") else [])
+    wanted.sort(key=lambda ev: ev == evaluator)  # the chosen one last, so turning it on turns the others off
+    results = []
+    for ev in wanted:
+        how = f"list = {values}" if ev == "list" else f"{MODEL_EVALUATORS[ev]} evaluator"
+        label = f"Guardrail '{guardrail_name(ev)}' ({how}, Steer)"
+        try:
+            results.append(("ok", label, ensure_guardrail(log_stream_id, values, on and ev == evaluator, dry_run,
+                                                          ev, scorer if ev == evaluator else None)))
+        except ValueError as e:
+            if ev == evaluator or "not found" not in str(e):
+                results.append(("fail", label, f"ValueError: {e}"))
+            else:
+                results.append(("warn", label, f"skipped, {e}. Register it with Eval Tuner, then run setup again."))
+        except Exception as e:  # noqa: BLE001
+            results.append(("fail", label, f"{type(e).__name__}: {e}"))
+    return results
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--project", default=config.project_name())
@@ -444,14 +477,10 @@ def main() -> int:
             warn("If this stack has no annotation API, create a Thumbs up/down annotation type by hand.")
 
     if "guardrail" in only:
-        try:
-            how = (f"list = {values}" if args.guardrail_evaluator == "list"
-                   else f"{MODEL_EVALUATORS[args.guardrail_evaluator]} evaluator")
-            ok(f"Guardrail '{guardrail_name(args.guardrail_evaluator)}' ({how}, Steer): "
-               f"{ensure_guardrail(log_stream_id, values, args.guardrail == 'on', args.dry_run, args.guardrail_evaluator, args.scorer)}")
-        except Exception as e:  # noqa: BLE001
-            failures += 1
-            fail(f"Guardrail: {type(e).__name__}: {e}")
+        for level, label, message in ensure_guardrails(log_stream_id, values, args.guardrail == "on", args.dry_run,
+                                                       args.guardrail_evaluator, args.scorer):
+            failures += level == "fail"
+            {"ok": ok, "warn": warn, "fail": fail}[level](f"{label}: {message}")
 
     if "dashboard" in only:
         try:

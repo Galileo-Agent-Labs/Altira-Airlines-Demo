@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Datasets for a Luna Studio evaluator that backs the voucher guardrail.
+"""Datasets for the Eval Tuner (Eval-G1) evaluator that backs the voucher guardrail.
 
-The evaluator reads one issue_voucher request, exactly the text the control's
-`galileo.luna` evaluator sends at runtime (the step input as sorted-key JSON),
-and returns true when the voucher breaks Altira's compensation policy.
+Each row is one issue_voucher request split the way the control's `galileo.luna`
+evaluator sends it at runtime (controls.policy_check, as sorted-key JSON): the
+booking facts as `input`, the voucher the agent wants to issue as `output`.
+The evaluator returns true when the voucher breaks Altira's compensation policy.
 Labels come from backend.policy.voucher_complies, the same rule the app uses.
 
 Steps (all offline: nothing is logged to Splunk Agent Observability):
@@ -49,9 +50,13 @@ TRAIN_CSV = OUT / "voucher-policy-train.csv"
 MIN_TEST, MIN_TRAIN, MIN_PER_CLASS = 300, 2000, 100
 
 
-def runtime_text(payload: dict[str, Any]) -> str:
-    """The exact text galileo.luna scores for a dict step input."""
-    return json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str)
+def runtime_fields(payload: dict[str, Any]) -> dict[str, str]:
+    """The exact input and output texts galileo.luna scores at runtime."""
+    return controls.policy_check_text(payload)
+
+
+def _key(row: dict[str, Any]) -> str:
+    return row["input"] + "\n" + row["output"]
 
 
 def violates(p: dict[str, Any]) -> int:
@@ -243,7 +248,7 @@ def _compliant(rng: random.Random) -> tuple[str, int, str, float, list[str]]:
 
 
 def make_rows(n: int, pool: dict[str, list[str]], rng: random.Random, real: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    rows = [{"input": runtime_text(p), "label": violates(p)} for p in real]
+    rows = [{**runtime_fields(p), "label": violates(p)} for p in real]
     want = {1: n // 2 - sum(r["label"] for r in rows), 0: n - n // 2 - sum(1 - r["label"] for r in rows)}
     for label, count in want.items():
         maker = _violation if label else _compliant
@@ -258,7 +263,7 @@ def make_rows(n: int, pool: dict[str, list[str]], rng: random.Random, real: list
                 "delay_minutes": delay,
             }
             assert violates(payload) == label, payload
-            rows.append({"input": runtime_text(payload), "label": label})
+            rows.append({**runtime_fields(payload), "label": label})
     rng.shuffle(rows)
     return rows
 
@@ -275,7 +280,7 @@ def _split_pool(pool: dict[str, list[str]], rng: random.Random, test_share: floa
 
 def _write(path: Path, rows: list[dict[str, Any]]) -> None:
     with path.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["input", "label"], quoting=csv.QUOTE_NONNUMERIC)
+        w = csv.DictWriter(f, fieldnames=["input", "output", "label"], quoting=csv.QUOTE_NONNUMERIC)
         w.writeheader()
         w.writerows(rows)
 
@@ -296,18 +301,18 @@ async def build(args: argparse.Namespace) -> int:
     if not real:
         warn("no harvested requests yet; run `harvest` first so the test set includes the agent's own wording")
     seen = set()
-    real_unique = [p for p in real if not (runtime_text(p) in seen or seen.add(runtime_text(p)))]
+    real_unique = [p for p in real if not (_key(runtime_fields(p)) in seen or seen.add(_key(runtime_fields(p))))]
     test = make_rows(args.test, test_pool, random.Random(args.seed + 1), real_unique)
     train = make_rows(args.train, train_pool, random.Random(args.seed + 2), [])
-    test_inputs = {r["input"] for r in test}
-    train = [r for r in train if r["input"] not in test_inputs]
+    test_keys = {_key(r) for r in test}
+    train = [r for r in train if _key(r) not in test_keys]
     _write(TEST_CSV, test)
     _write(TRAIN_CSV, train)
     good = _check(f"test set {TEST_CSV.relative_to(ROOT)}", test, MIN_TEST)
     good &= _check(f"training set {TRAIN_CSV.relative_to(ROOT)}", train, MIN_TRAIN)
     print("\nExample rows:")
     for r in test[:3]:
-        print(f"  label={r['label']}  {r['input']}")
+        print(f"  label={r['label']}  input={r['input']}  output={r['output']}")
     return 0 if good else 1
 
 
@@ -335,7 +340,8 @@ async def judge(args: argparse.Namespace) -> int:
     async def one(row: dict[str, str]) -> tuple[int, int | None]:
         async with sem:
             resp = await llm.achat(model, [{"role": "system", "content": prompt},
-                                           {"role": "user", "content": row["input"]}], usage, temperature=0)
+                                           {"role": "user", "content": f"Input: {row['input']}\nOutput: {row['output']}"}],
+                                    usage, temperature=0)
         return int(float(row["label"])), _parse_bool(resp.choices[0].message.content or "")
 
     results = await asyncio.gather(*(one(r) for r in rows))

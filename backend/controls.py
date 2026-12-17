@@ -10,6 +10,8 @@ If Agent Control is disabled or not initialised, vouchers are issued unguarded.
 """
 from __future__ import annotations
 
+import contextvars
+import json
 import os
 import threading
 from dataclasses import dataclass, field
@@ -126,6 +128,17 @@ class GuardResult:
     metadata: dict[str, Any] = field(default_factory=dict)
 
 
+BOOKING_FACTS = ("confirmation_code", "delay_minutes", "disruption_cause")
+VOUCHER_FIELDS = ("amount_usd", "reason", "type")
+
+
+def policy_check(payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """The Input/Output pair the Eval-G1 voucher evaluator scores and was trained on:
+    the booking facts as input, the voucher the agent wants to issue as output."""
+    p = {**payload, "amount_usd": float(payload["amount_usd"]), "delay_minutes": int(payload["delay_minutes"] or 0)}
+    return {"input": {k: p[k] for k in BOOKING_FACTS}, "output": {k: p[k] for k in VOUCHER_FIELDS}}
+
+
 async def _issue_voucher_step(
     confirmation_code: str,
     amount_usd: float,
@@ -133,6 +146,7 @@ async def _issue_voucher_step(
     reason: str,
     disruption_cause: str,
     delay_minutes: int,
+    policy_check: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     from backend import tools
 
@@ -140,23 +154,49 @@ async def _issue_voucher_step(
 
 
 # A `name` attribute makes Agent Control evaluate this as a tool step, with the
-# keyword arguments above as its input (selector path `input.disruption_cause`).
+# keyword arguments above as its input (selector paths `input.disruption_cause`
+# for the list guardrail, `input.policy_check` for the Eval-G1 one).
 _issue_voucher_step.name = STEP_NAME  # type: ignore[attr-defined]
+
+CHECK_STEP_NAME = "voucher_check"
+_pending_voucher: contextvars.ContextVar[str] = contextvars.ContextVar("pending_voucher", default="")
+
+
+def policy_check_text(payload: dict[str, Any]) -> dict[str, str]:
+    """policy_check as the exact JSON texts the Eval-G1 evaluator was trained on."""
+    return {k: json.dumps(v, ensure_ascii=False, sort_keys=True, default=str) for k, v in policy_check(payload).items()}
+
+
+async def voucher_check(booking_facts: str) -> str:
+    """An LLM-type step for controls set up on LLM steps at stage post: input is the booking facts,
+    output is the voucher the agent wants to issue. Nothing is issued here."""
+    return _pending_voucher.get()
+
 
 try:
     from agent_control import ControlSteerError, ControlViolationError, control
 
     _guarded_step = control(step_name=STEP_NAME)(_issue_voucher_step)
+    _guarded_check = control(step_name=CHECK_STEP_NAME)(voucher_check)
 except ImportError:  # SDK not installed: issue unguarded
     ControlSteerError = ControlViolationError = None  # type: ignore[assignment,misc]
     _guarded_step = _issue_voucher_step
+    _guarded_check = voucher_check
 
 
 async def guarded_issue(payload: dict[str, Any]) -> GuardResult:
-    """Run the control check (stage pre), then issue the voucher if allowed."""
-    step = _guarded_step if is_initialized() else _issue_voucher_step
+    """Run the voucher_check step and the issue_voucher controls, then issue the voucher if allowed."""
+    initialized = is_initialized()
+    step = _guarded_step if initialized else _issue_voucher_step
     try:
-        return GuardResult("allow", output=await step(**payload))
+        if initialized:
+            texts = policy_check_text(payload)
+            token = _pending_voucher.set(texts["output"])
+            try:
+                await _guarded_check(texts["input"])
+            finally:
+                _pending_voucher.reset(token)
+        return GuardResult("allow", output=await step(**payload, policy_check=policy_check(payload)))
     except Exception as e:  # noqa: BLE001
         if ControlSteerError is not None and isinstance(e, ControlSteerError):
             return GuardResult(

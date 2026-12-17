@@ -78,7 +78,7 @@ Go through the tabs once and check each one looks like its screenshot.
 | 5 Annotation Queues | Nothing | The "Compensation review" queue in the list |
 | 6 Annotator view | Nothing | Elena Marsh's chat, unrated |
 | 7 Sam's chat | Nothing | Compensation Policy: false on the trace |
-| 8 Agent Control | Nothing | `no-compensation-for-weather-delays`, switched **off** |
+| 8 Agent Control | Nothing | `compensation-policy-guardrail`, switched **off** (the list guardrail `no-compensation-for-weather-delays` is there too, also off) |
 
 The console has no link for a view, which is why tab 4 is set by hand. Do it again in every new browser session.
 
@@ -234,7 +234,7 @@ Don't scroll down to the **Agent quality** row; its Compensation Policy tile giv
 ### Scene 8: The guardrail goes on (tab 8, about 40 seconds)
 
 **Show**
-1. The control `no-compensation-for-weather-delays`: it runs on the `issue_voucher` step, reads the disruption cause from the booking, matches **weather**, and **steers** the agent instead of letting the voucher through.
+1. The control `compensation-policy-guardrail`: it runs on every voucher (the `voucher_check` step), uses the evaluator `compensation-policy-voucher-g1` to check the voucher against the delay cause and length from the booking, and **steers** the agent instead of letting a voucher that breaks the policy through.
 2. Switch it **on**.
 
 Wait about 10 seconds before Scene 9 so the app picks up the change. Talking through the next line covers it.
@@ -242,7 +242,7 @@ Wait about 10 seconds before Scene 9 so the app picks up the change. Talking thr
 `[Screenshot S8-1: the control, off]`
 `[Screenshot S8-2: the control, on]`
 
-**Say:** Once the evaluator is right, Altira's AI team turns it into enforcement. This control is rule-based: it reads the cause from the booking record, not from what the agent claims. The team could also build a control on the evaluator itself, for cases a rule can't describe. Either way, the AI team builds it once, and Smitty just switches it on.
+**Say:** Once the evaluator is right, Altira's AI team turns it into enforcement. They trained a small, fast evaluator on the same compensation policy, and this control runs it on every voucher before it goes out. It checks the voucher against the delay cause and length in the booking record, not what the agent claims, so it catches a credit on a weather delay and a credit that's too big. The AI team builds it once, and Smitty just switches it on.
 
 **Hero moment:**
 > "The evaluator measures. The guardrail enforces."
@@ -348,7 +348,7 @@ Weather and air traffic control delays get free rebooking only, never compensati
 | Log views | Default View, Compensation review |
 | Annotation queue and label | Compensation review; Correct policy (thumbs up or down) |
 | Top Signal | Goodwill Credits Violate Policy |
-| Guardrail | `no-compensation-for-weather-delays` |
+| Guardrail | `compensation-policy-guardrail` (evaluator `compensation-policy-voucher-g1`) |
 
 ### Still to check
 

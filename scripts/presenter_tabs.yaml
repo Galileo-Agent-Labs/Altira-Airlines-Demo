@@ -34,6 +34,6 @@ tabs:
     scenes: "7"
     url: "{console}/{org}/project/{project_id}/agent-streams/{log_stream_id}/sessions/{sam_session}?timeRange=%7B%22type%22%3A%22last6Months%22%7D&table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22%22%2C%22lastContextKey%22%3A%22{project_id}-{log_stream_id}-%22%7D%2C%22version%22%3A0%7D&traceId={sam_trace}&tabView=conversation"
   - id: control
-    label: Agent Control, no-compensation-for-weather-delays
+    label: Agent Control, compensation-policy-guardrail
     scenes: "8"
     url: "{console}/{org}/project/{project_id}/agent-streams/{log_stream_id}?timeRange=%7B%22type%22%3A%22last6Months%22%7D&view=controls&table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22%22%2C%22lastContextKey%22%3A%22{project_id}-{log_stream_id}-%22%7D%2C%22version%22%3A0%7D"

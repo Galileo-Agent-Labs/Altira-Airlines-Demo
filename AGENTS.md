@@ -198,7 +198,8 @@ Adapt the signature to the SDK's code-based evaluator interface. Also write the 
 | Compensation Policy | LLM-as-a-judge, Pass or Fail | **Live, Scene 6**, Create evaluator from Signal | During recording; run on previous logs |
 | Annotation type | Thumbs up and down | `setup_console.py` | Before traffic |
 | Queue "Compensation review" | 25 sessions, shared with team | `annotate.py` | After Scene 6 dry run |
-| Guardrail "No compensation for weather delays" | Control on `issue_voucher`, stage pre, built-in `list` evaluator on `disruption_cause`, list = `["weather"]`, action Steer, **disabled** | `setup_console.py` | Smitty adds `atc` and enables it in Scene 9 |
+| Guardrail "Compensation policy guardrail" (`compensation-policy-guardrail`) | Control on the `voucher_check` LLM step, stage post, server-run `galileo.luna` with the Eval-G1 evaluator `compensation-policy-voucher-g1` (trained in Eval Tuner, registered by hand, org-wide), threshold 0.25, action Steer, **disabled** | `setup_console.py` | Smitty enables it in Scene 9 |
+| Guardrail "No compensation for weather delays" (fallback) | Control on `issue_voucher`, stage pre, built-in `list` evaluator on `disruption_cause`, list = `["weather"]`, action Steer, **disabled** | `setup_console.py` | Not used on camera |
 | Alert | Compensation Policy, average below 0.95 over 1 hour, Slack webhook to `#altira-ai-quality` | Manual in UI | Fired once by `alert_burst.py` |
 
 Open item: if a custom evaluator model becomes selectable in the control setup before recording, the guardrail switches to it. Keep the control definition in one place (`setup_console.py`) so it's a one-line change.
@@ -327,7 +328,7 @@ It times each step and writes `runs/stage-<project>.md` and `runs/presenter-shee
 7. Runs `annotate.py` (queue "Compensation review", 23 of 25 rated).
 8. Hides Compensation Policy in the project's Default View, which also hides it in the Messages tab, and adds a "Compensation review" view that shows it. Rebuilds the dashboard with its tile.
 
-Evaluators and their Autotune queues are org-wide, so only the project staged last is demo-ready. While recording: Scenes 1 to 5 in the Default View. In Scene 6, open the Signal's Create evaluator draft without saving it, then switch to the "Compensation review" view. Scene 9: Smitty adds `atc` and enables the guardrail. Scene 10 uses the presenter drawer, and Scene 11 shows only Jordan's Scene 10 chat. The Slack alert is set up and fired beforehand, and only shown.
+Evaluators and their Autotune queues are org-wide, so only the project staged last is demo-ready. While recording: Scenes 1 to 5 in the Default View. In Scene 6, open the Signal's Create evaluator draft without saving it, then switch to the "Compensation review" view. Scene 9: Smitty enables the Eval-G1 guardrail. Scene 10 uses the presenter drawer, and Scene 11 shows only Jordan's Scene 10 chat. The Slack alert is set up and fired beforehand, and only shown.
 
 Traces can't be un-logged, so for a retake, stage a new project.
 

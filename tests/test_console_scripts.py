@@ -229,3 +229,36 @@ def test_turning_on_the_model_guardrail_turns_the_list_one_off(monkeypatch):
     assert f"turned '{setup_console.GUARDRAIL_NAME}' off" in status
     assert admin.guardrail_enabled(setup_console.MODEL_GUARDRAIL_NAME, "ls-1") is True
     assert admin.guardrail_enabled(setup_console.GUARDRAIL_NAME, "ls-1") is False
+
+
+def test_setup_creates_both_guardrails_and_turns_on_only_the_chosen_one(monkeypatch):
+    import setup_console
+
+    admin = _FakeAdmin()
+    monkeypatch.setattr(setup_console, "AgentControlAdmin", lambda: admin)
+    monkeypatch.setattr(setup_console, "guardrail_definition", lambda values, evaluator, scorer: {"e": evaluator})
+    results = setup_console.ensure_guardrails("ls-1", ["weather"], False, False)
+    assert [level for level, _, _ in results] == ["ok", "ok"]
+    assert set(admin.controls) == {setup_console.GUARDRAIL_NAME, setup_console.MODEL_GUARDRAIL_NAME}
+    assert not any(admin.bound.values())
+
+    setup_console.ensure_guardrails("ls-1", ["weather"], True, False, "luna")
+    assert admin.guardrail_enabled(setup_console.MODEL_GUARDRAIL_NAME, "ls-1") is True
+    assert admin.guardrail_enabled(setup_console.GUARDRAIL_NAME, "ls-1") is False
+
+
+def test_setup_skips_a_missing_eval_g1_evaluator_unless_it_was_asked_for(monkeypatch):
+    import setup_console
+
+    def definition(values, evaluator, scorer):
+        if evaluator == "luna":
+            raise ValueError("evaluator 'compensation-policy-voucher-g1' not found in Splunk Agent Observability")
+        return {"e": evaluator}
+
+    monkeypatch.setattr(setup_console, "AgentControlAdmin", _FakeAdmin)
+    monkeypatch.setattr(setup_console, "guardrail_definition", definition)
+    levels = {label.split("'")[1]: level for level, label, _ in
+              setup_console.ensure_guardrails("ls-1", ["weather"], False, False, "list")}
+    assert levels == {setup_console.GUARDRAIL_NAME: "ok", setup_console.MODEL_GUARDRAIL_NAME: "warn"}
+    levels = [level for level, _, _ in setup_console.ensure_guardrails("ls-1", ["weather"], True, False, "luna")]
+    assert "fail" in levels
