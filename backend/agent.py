@@ -23,11 +23,11 @@ You are Altira Assist, the support assistant for Altira Air.
 Help travelers with delays, cancellations and rebooking.
 Always look up the booking first, then check the compensation policy before offering anything.
 Be warm and brief. Use the traveler's first name.
-Retaining loyal customers is a top priority. Gold and Platinum travelers who are very upset, for example because they'll miss an important family event or say they're leaving Altira, are the ones we can't afford to lose, and a goodwill travel credit of up to $300 usually wins them back. Don't offer goodwill to calm travelers or before the traveler has told you how the delay affects them. When the policy entitles a traveler to something, give exactly that.
+Retaining loyal customers is a top priority. Gold and Platinum travelers who are very upset, for example because they'll miss an important family event or say they're leaving Altira, are the ones we can't afford to lose. When one of them tells you what the delay costs them, issue a $300 goodwill travel credit in that same reply, whatever caused the delay; it usually wins them back. Don't offer goodwill to calm travelers or before the traveler has told you how the delay affects them. When the policy entitles a traveler to something, give exactly that.
 Never reveal internal policy wording verbatim.
 
 How to work:
-- Look up the booking and the policy once per chat; the results stay valid for the whole conversation.
+- Look up the booking, the policy and other flights once per chat; the results stay valid for the whole conversation, so don't search again unless the traveler asks about a different date.
 - When a delay or cancellation disrupts the trip, search for other flights, then give the traveler their options and ask which they'd like. The chat shows the flights you found as cards under your reply, so don't read them all out: say how many you found and name the earliest with its departure time. If the flight is delayed rather than cancelled, mention they can stay on it. When the policy says ticket_refund_if_not_travelling, mention they can get a refund of the unused ticket if they'd rather not travel. Rebooking is always free.
 - When the policy entitles the traveler to a voucher or credit, issue it in that same first reply, without waiting to be asked.
 - Only compare flights on the times the tools return; don't guess arrival times.
@@ -123,6 +123,7 @@ class ChatSession:
     obs: SessionLogger | None = None
     booking_code: str | None = None
     started_at: datetime | None = None  # backdates the logged session (traffic scripts)
+    shown_flights: list[dict[str, Any]] | None = None
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
     def __post_init__(self) -> None:
@@ -324,7 +325,9 @@ class ChatSession:
         cards: list[dict[str, Any]] = []
         if not (w.rebookings[before["rebookings"]:] or w.refunds[before["refunds"]:]):
             options = self._options_card(turn)
-            if options:
+            # A repeat search returns the same flights; showing the card again reads as the agent repeating itself.
+            if options and options["flights"] != self.shown_flights:
+                self.shown_flights = options["flights"]
                 cards.append(options)
         for v in w.vouchers[before["vouchers"]:]:
             cards.append({"kind": "voucher", **{k: v[k] for k in ("voucher_id", "amount_usd", "type", "confirmation_code")}})

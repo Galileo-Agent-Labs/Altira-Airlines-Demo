@@ -21,11 +21,16 @@ function checksOf(c: PresenterState["checks"]): Check[] {
   const out: Check[] = [];
   const g = c.guardrails;
   const gErr = errorOf(g);
-  const on = Array.isArray(g) ? g.filter((x) => x.enabled) : [];
+  const all = Array.isArray(g) ? g : [];
+  const on = all.filter((x) => x.enabled);
   out.push({
-    label: "Guardrail",
+    label: "Guardrails",
     ok: gErr ? null : on.length === 0,
-    detail: gErr ?? (on.length ? `on: ${on.map((x) => x.name).join(", ")}` : "off, ready for Scene 8"),
+    detail:
+      gErr ??
+      (on.length
+        ? `on: ${on.map((x) => x.name).join(", ")}`
+        : `all off (${all.map((x) => x.name).join(", ") || "none attached"}), ready for Scene 9`),
   });
   const f = c.live_feedback;
   out.push({
@@ -187,10 +192,11 @@ export default function PresenterPage() {
           <section className="rounded-2xl bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold">Reset for a new demo</h2>
             <p className="mt-1 text-[14px] text-navy-800">
-              Undoes what the presenter does on camera, so every link above keeps working: turns the guardrail off, removes
-              Sam&apos;s Autotune correction and the Elena and Sam ratings, puts Compensation Policy back on its staged
-              version, deletes evaluators saved from the Goodwill Signal, and clears the chat in the app&apos;s tab. The staged
-              chats, 9 corrections and 23 ratings stay.
+              Undoes what the presenter does on camera, so every link above keeps working: turns both guardrails off, discards
+              an unsaved Autotune proposal, removes Sam&apos;s Autotune correction and the Elena and Sam ratings, puts
+              Compensation Policy back on its staged version, deletes evaluators saved from the Goodwill Signal, and clears the
+              chat in the app&apos;s tab. The staged chats, 9 corrections and 23 ratings stay. Ratings can only be cleared by
+              the account that made them, so if someone else presented, they clear theirs in the console.
             </p>
             <button
               onClick={reset}

@@ -244,10 +244,16 @@ def reset() -> list[dict[str, Any]]:
 
     def feedback() -> str:
         items = _live_feedback(rest, ids)
+        aborted = ""
         if items:
+            # An Autotune proposal left unsaved keeps the queue in "reviewing", which blocks deleting corrections.
+            queue = rest.request("GET", f"/feedback-queues/scorer/{ids['scorer_id']}/status") or {}
+            if queue.get("queue_status") in ("generating", "reviewing") and queue.get("queue_id"):
+                rest.request("PATCH", f"/feedback-queues/{queue['queue_id']}", json={"action": "abort"})
+                aborted = "discarded the unsaved Autotune proposal; "
             rest.request("DELETE", "/scorer-feedbacks", json={"feedback_ids": [i["id"] for i in items]})
         left = (rest.request("GET", f"/scorer-feedbacks/scorer/{ids['scorer_id']}") or {}).get("total_count")
-        return f"removed {len(items)}; {left} staged corrections remain"
+        return f"{aborted}removed {len(items)}; {left} staged corrections remain"
 
     def ratings() -> str:
         for key in ("elena_session", "sam_session"):
@@ -260,7 +266,10 @@ def reset() -> list[dict[str, Any]]:
                         raise
         left = {who: members for who, members in _ratings(rest, ids).items() if members}
         if left:
-            raise RuntimeError(f"still rated (made with another account; clear in the console): {left}")
+            # The API only deletes the caller's own rating, so another presenter's has to be cleared by them.
+            who = "; ".join(f"{name} rated by {', '.join(members)}" for name, members in left.items())
+            raise RuntimeError(f"{who}. Sign in to the console as that account, open the Compensation review "
+                               "queue and clear the rating on that chat")
         return "Elena and Sam are unrated"
 
     def evaluator() -> str:

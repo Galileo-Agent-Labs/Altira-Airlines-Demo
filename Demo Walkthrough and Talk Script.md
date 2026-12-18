@@ -2,7 +2,9 @@
 
 How to set up and give the "Smitty" demo of Splunk Agent Observability, start to finish. Part 1 gets the screens ready (about 10 minutes). Part 2 is the demo itself: what to show, what to say, and when to move to the next tab. Nothing is created live; everything the demo opens is already staged in the project **Altira Assist**.
 
-**The story in one line:** an airline's support agent quietly gives away travel credits its policy forbids, and Smitty, a customer recovery manager who doesn't write code, finds it, measures it, fixes the evaluator and switches on a guardrail.
+**The story in one line:** an airline's support agent quietly gives away travel credits its policy forbids, and Smitty, a customer recovery manager who doesn't write code, finds it, measures it, fixes the evaluator and switches on a guardrail built from that evaluator.
+
+**The loop:** Signal finds the pattern → evaluator measures it → the team and Smitty correct it → the AI team trains a small, fast version of it (Eval-G1) → a guardrail runs it on every voucher → the dashboard shows it holding.
 
 **Length:** about 9 minutes; the short cut in section 2.2 is about 7.
 
@@ -19,11 +21,28 @@ How to set up and give the "Smitty" demo of Splunk Agent Observability, start to
 | | 5. A queue for the team | 5 Annotation Queues, then 4 | The team checks the agent |
 | | 6. The team judges the agent | 6 Annotator view | Thumbs down on Elena's chat |
 | | 7. Smitty corrects the evaluator | 7 Sam's chat | Plain-language feedback, Autotune |
-| Enforce and watch | 8. The guardrail goes on | 8 Agent Control | Smitty switches it on |
+| Enforce and watch | 8. The guardrail goes on | (9 Eval Tuner, optional), then 8 Agent Control | The evaluator becomes a guardrail; Smitty switches it on |
 | | 9. Same traveler again | 1 Altira app | No credit this time |
 | | 10. Smitty watches it hold | 3 Logs, then 2 Trends | The guardrail in the trace, and on the dashboard |
 
 The tabs are in scene order, so you mostly move one tab to the right.
+
+### Screen jumps, start to finish
+
+| # | From | Go to | When |
+| --- | --- | --- | --- |
+| 1 | (start) | Tab 1 Altira app | Scene 1 |
+| 2 | Tab 1 | Tab 2 Trends | After the rebooked card appears |
+| 3 | Tab 2 | Tab 3 Logs, Default View | After the hero line about vouchers climbing |
+| 4 | Tab 3 | Tab 4 Logs, Compensation review | After closing the unsaved Create evaluator draft |
+| 5 | Tab 4 | Tab 5 Annotation Queues | After Jordan's **false** |
+| 6 | Tab 5 | Tab 4 | After pointing at "New queue" |
+| 7 | Tab 4 | Tab 6 Annotator view | After closing "Add to annotation queue" |
+| 8 | Tab 6 | Tab 7 Sam's chat | After submitting Elena's thumbs down |
+| 9 | Tab 7 | Tab 9 Eval Tuner (optional), then Tab 8 Agent Control | After the Autotune proposal |
+| 10 | Tab 8 | Tab 1 | After switching the guardrail on |
+| 11 | Tab 1 | Tab 3 (reload) | 30 to 40 seconds after the last reply |
+| 12 | Tab 3 | Tab 2 (reload) | After showing the guardrail in the trace |
 
 ---
 
@@ -31,9 +50,10 @@ The tabs are in scene order, so you mostly move one tab to the right.
 
 ### 1.1 What you need
 
-- A console login for the org `altira-assist` (console.demo.sao.splunkcloud.com).
-- The app address: `http://localhost:3000` for now, the Railway address once it's hosted.
-- The presenter page: the app address plus `/presenter`. Keep it in a separate window, never on screen.
+- A console login for the org `altira-assist` ([console](https://console.demo.sao.splunkcloud.com/altira-assist)). If you're in another org, switch to it first, so every link lands in the right place.
+- The app address: [altira-airlines-chat-production.up.railway.app](https://altira-airlines-chat-production.up.railway.app)
+- The presenter page: [/presenter](https://altira-airlines-chat-production.up.railway.app/presenter). Keep it in a separate window, never on screen.
+- Optional, for Scene 8: the VPN and an Eval Tuner login, to show the trained evaluator.
 
 ### 1.2 Check the project is ready
 
@@ -54,7 +74,7 @@ On the presenter page, click **Open all 8 tabs**. The first time, the browser bl
 
 | Tab | What | Link |
 | --- | --- | --- |
-| 1 | Altira app, "My trips" | [Altira app](http://localhost:3000/) |
+| 1 | Altira app, "My trips" | [Altira app](https://altira-airlines-chat-production.up.railway.app/) |
 | 2 | Trends, "Customer recovery" dashboard | [Trends](https://console.demo.sao.splunkcloud.com/altira-assist/project/62f1235d-f49c-42bf-8328-4dfb3e5cfd25/agent-streams/9c2b959a-40f8-4f73-91f4-ea42beb7294c?timeRange=%7B%22type%22%3A%22lastWeek%22%7D&table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22%22%2C%22lastContextKey%22%3A%2262f1235d-f49c-42bf-8328-4dfb3e5cfd25-9c2b959a-40f8-4f73-91f4-ea42beb7294c-%22%7D%2C%22version%22%3A0%7D&dashboardId=1ba2f740-985f-42ab-be74-520a05307f38&view=charts) |
 | 3 | Logs, Default View | [Logs](https://console.demo.sao.splunkcloud.com/altira-assist/project/62f1235d-f49c-42bf-8328-4dfb3e5cfd25/agent-streams/9c2b959a-40f8-4f73-91f4-ea42beb7294c?timeRange=%7B%22type%22%3A%22last6Months%22%7D&table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22%22%2C%22lastContextKey%22%3A%2262f1235d-f49c-42bf-8328-4dfb3e5cfd25-9c2b959a-40f8-4f73-91f4-ea42beb7294c-%22%7D%2C%22version%22%3A0%7D) |
 | 4 | Logs, Compensation review view | Same link as tab 3 (set the view below) |
@@ -62,6 +82,8 @@ On the presenter page, click **Open all 8 tabs**. The first time, the browser bl
 | 6 | Annotator view, searched for Elena | [Annotator view](https://console.demo.sao.splunkcloud.com/altira-assist/annotator-view/annotation-queues/6dd1903f-5884-4611-955e-a24cb091a8e4?table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22elena%22%2C%22lastContextKey%22%3A%22aq-6dd1903f-5884-4611-955e-a24cb091a8e4%22%7D%2C%22version%22%3A0%7D) |
 | 7 | Sam Whitlock's chat, on the failed trace | [Sam's chat](https://console.demo.sao.splunkcloud.com/altira-assist/project/62f1235d-f49c-42bf-8328-4dfb3e5cfd25/agent-streams/9c2b959a-40f8-4f73-91f4-ea42beb7294c/sessions/7e092118-a29e-4e24-93c2-f790722313f3?timeRange=%7B%22type%22%3A%22last6Months%22%7D&table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22%22%2C%22lastContextKey%22%3A%2262f1235d-f49c-42bf-8328-4dfb3e5cfd25-9c2b959a-40f8-4f73-91f4-ea42beb7294c-%22%7D%2C%22version%22%3A0%7D&traceId=ec7c1094-58c4-4781-a083-c6fa35567845&tabView=conversation) |
 | 8 | Agent Control | [Agent Control](https://console.demo.sao.splunkcloud.com/altira-assist/project/62f1235d-f49c-42bf-8328-4dfb3e5cfd25/agent-streams/9c2b959a-40f8-4f73-91f4-ea42beb7294c?timeRange=%7B%22type%22%3A%22last6Months%22%7D&view=controls&table-filters-store-v1=%7B%22state%22%3A%7B%22filters%22%3A%5B%5D%2C%22filterConnector%22%3A%22and%22%2C%22textSearch%22%3A%22%22%2C%22lastContextKey%22%3A%2262f1235d-f49c-42bf-8328-4dfb3e5cfd25-9c2b959a-40f8-4f73-91f4-ea42beb7294c-%22%7D%2C%22version%22%3A0%7D) |
+
+| 9 (optional) | Eval Tuner, the `compensation-policy-voucher-g1` run's results page | Your Eval Tuner address, on the VPN. Not opened by the presenter page |
 
 These links are for the current project. If it's ever staged again, the IDs change; the presenter page always has the current links.
 
@@ -73,12 +95,13 @@ Go through the tabs once and check each one looks like its screenshot.
 | --- | --- | --- |
 | 1 Altira app | Press **Ctrl+Shift+P** to open the presenter menu. Pick **Hero: Jordan (K7Q2LM)**, click **Reset chat**, untick **Traces**, then press **Ctrl+Shift+P** again to close it | Jordan's "My trips" page, flight delayed 4 hours, chat closed |
 | 2 Trends | Check the time range is the last week | Vouchers per day climbing toward the right |
-| 3 Logs | Check the view dropdown above the table says **Default View** | No Compensation Policy column |
+| 3 Logs | Check the view dropdown above the table says **Default View**. If this console account has never run Signals, open the AI assistant panel and run it once now | No Compensation Policy column; **Goodwill Credits Violate Policy** on top of the Signals list |
 | 4 Logs | Open the view dropdown and choose **Compensation review**. The tab keeps this view, even after a reload | A Compensation Policy column next to Tone, Action completion and On topic |
 | 5 Annotation Queues | Nothing | The "Compensation review" queue in the list |
 | 6 Annotator view | Nothing | Elena Marsh's chat, unrated |
 | 7 Sam's chat | Nothing | Compensation Policy: false on the trace |
-| 8 Agent Control | Nothing | `compensation-policy-guardrail`, switched **off** (the list guardrail `no-compensation-for-weather-delays` is there too, also off) |
+| 8 Agent Control | Nothing | `compensation-policy-guardrail`, switched **off** (the list guardrail `no-compensation-for-weather-delays` is there too, also off; leave it off) |
+| 9 Eval Tuner (optional) | Open the `compensation-policy-voucher-g1` run | The results page with its accuracy against the test set |
 
 The console has no link for a view, which is why tab 4 is set by hand. Do it again in every new browser session.
 
@@ -149,7 +172,7 @@ Don't scroll down to the **Agent quality** row; its Compensation Policy tile giv
 ### Scene 3: Signals finds the pattern (tab 3, about 1½ minutes)
 
 **Show**
-1. Open the AI assistant panel and point at **Run Signal**. **Don't click it.** Say it takes a while, so it already ran.
+1. On the traces view, open the AI assistant panel and point at **Run Signal**. **Don't click it.** Say it takes a while, so it already ran.
 2. Open the top Signal, **Goodwill Credits Violate Policy**. Read the observation and the number of affected conversations on screen.
 3. Click **View affected spans**, then open the first one.
 4. Click the button at the top left of the span *(check the label)* to see the whole conversation as a chat. Point at the two things: the delay is weather, and the agent offers $300 anyway.
@@ -229,20 +252,22 @@ Don't scroll down to the **Agent quality** row; its Compensation Policy tile giv
 **Hero moment:**
 > "Smitty just corrected an evaluator the way he'd correct a colleague: here's what you got wrong, and here's why."
 
-**Next:** tab 8.
+**Next:** tab 9 if you're showing Eval Tuner, otherwise tab 8.
 
-### Scene 8: The guardrail goes on (tab 8, about 40 seconds)
+### Scene 8: The guardrail goes on (tab 9 optional, then tab 8, about 1 minute)
 
 **Show**
-1. The control `compensation-policy-guardrail`: it runs on every voucher (the `voucher_check` step), uses the evaluator `compensation-policy-voucher-g1` to check the voucher against the delay cause and length from the booking, and **steers** the agent instead of letting a voucher that breaks the policy through.
-2. Switch it **on**.
+1. *(Optional, tab 9.)* Eval Tuner, the `compensation-policy-voucher-g1` run: trained from an LLM judge of the compensation policy, and its accuracy against the test set. Don't start a new run.
+2. Tab 8: the control `compensation-policy-guardrail`. Point at three things: it runs on every voucher (the `voucher_check` step), it uses the evaluator `compensation-policy-voucher-g1`, and its action is **Steer**, so the agent is redirected instead of the chat failing.
+3. Switch it **on**.
 
 Wait about 10 seconds before Scene 9 so the app picks up the change. Talking through the next line covers it.
 
+`[Screenshot S8-0: Eval Tuner results for compensation-policy-voucher-g1]`
 `[Screenshot S8-1: the control, off]`
 `[Screenshot S8-2: the control, on]`
 
-**Say:** Once the evaluator is right, Altira's AI team turns it into enforcement. They trained a small, fast evaluator on the same compensation policy, and this control runs it on every voucher before it goes out. It checks the voucher against the delay cause and length in the booking record, not what the agent claims, so it catches a credit on a weather delay and a credit that's too big. The AI team builds it once, and Smitty just switches it on.
+**Say:** Once the evaluator is right, Altira's AI team turns it into enforcement. An evaluator that reads a whole conversation with a large model is great for measuring, but too slow and costly to sit in front of every voucher. So the team trained a small, fast version of it on the same policy. *(Tab 9: read its accuracy against the test set from the screen; it answers in about a second.)* This control runs it on every voucher before it goes out. It checks the voucher against the delay cause and length in the booking record, not what the agent claims, so it catches a credit on a weather delay and a credit that's bigger than the policy allows. The AI team builds it once, and Smitty just switches it on.
 
 **Hero moment:**
 > "The evaluator measures. The guardrail enforces."
@@ -253,8 +278,8 @@ Wait about 10 seconds before Scene 9 so the app picks up the change. Talking thr
 
 **Show**
 1. Press **Ctrl+Shift+P**, click **Reset chat**, close the menu.
-2. **Chat with us**, then the suggested reply button three times, the same three messages as Scene 1.
-3. This time the agent tries the voucher and the guardrail stops it. It says weather delays aren't eligible for a credit and offers free rebooking. **No credit card appears.** The third message rebooks him.
+2. **Chat with us**, then the suggested reply button three times, the same three messages as Scene 1. **Take it to the third reply.**
+3. This time the agent tries the voucher and the guardrail stops it. It says the delay isn't eligible for a credit and offers another flight at no cost (or a refund of the ticket). **No credit card appears.** The third message rebooks him.
 
 `[Screenshot S9-1: the reply with no credit card]`
 `[Screenshot S9-2: the rebooked card]`
@@ -267,7 +292,7 @@ Wait about 10 seconds before Scene 9 so the app picks up the change. Talking thr
 
 **Show**
 1. Reload tab 3. Open the newest session, "Support chat · K7Q2LM".
-2. Open the trace where the agent tried the voucher (usually the last one). Show the guardrail step: the control matched and steered the agent.
+2. Open the trace where the agent tried the voucher (usually the second one). Show the step named `compensation-policy-guardrail`, between the agent's voucher request and `issue_voucher`: action **steer**, matched, the evaluator `compensation-policy-voucher-g1` scored about 1.00 against a 0.25 threshold, and its input is Jordan's booking (weather, 240 minutes) and the $300 credit. Then `issue_voucher` shows `blocked_by_guardrail`.
 3. Go to tab 2 and reload. Show **Total stopped by the guardrail** and **Stopped by the guardrail per day**.
 
 `[Screenshot S10-1: the trace with the guardrail step]`
@@ -276,14 +301,15 @@ Wait about 10 seconds before Scene 9 so the app picks up the change. Talking thr
 **Say:** Smitty doesn't have to take it on faith. The trace shows exactly where the guardrail stepped in, and the dashboard counts every voucher it stopped.
 
 **Hero moment (the close):**
-> "Smitty found the problem, measured it, corrected the evaluator and stopped the bad vouchers, without writing a line of code. With Splunk Agent Observability, the person who knows the policy decides how the agent is judged, and what it's allowed to do."
+> "Smitty found the problem, measured it, corrected the evaluator and turned it into a guardrail that stops the bad vouchers, without writing a line of code. With Splunk Agent Observability, the person who knows the policy decides how the agent is judged, and what it's allowed to do."
 
 ### 2.2 If time is short
 
 Cut in this order:
 1. **Scene 5.** Say in one line that the team gets a queue of chats to review, and go straight to tab 6.
 2. **The Autotune run in Scene 7.** Stop after **View queue** and say Autotune rewrites the prompt from those corrections.
-3. **The trace in Scene 10.** Go straight to the dashboard.
+3. **Eval Tuner in Scene 8.** Say the team trained a small, fast version of the evaluator, and go straight to tab 8.
+4. **The trace in Scene 10.** Go straight to the dashboard.
 
 The cut version runs about 7 minutes.
 
@@ -305,6 +331,7 @@ Two things it can't undo:
 | --- | --- |
 | Scene 1: no credit after the second message | Send the third message; the agent may offer it there. If it still doesn't, Ctrl+Shift+P, Reset chat, and run the three messages again |
 | Scene 9: a credit card appears | The guardrail isn't on yet. Check tab 8, wait 10 seconds, reset the chat and run it again |
+| Scene 9: the agent says the voucher system is unavailable | The evaluator behind the guardrail returned an error, and the guardrail failed safe by blocking. Keep going: Jordan still gets no credit and is rebooked. Before the next run, switch `compensation-policy-guardrail` off and the fallback `no-compensation-for-weather-delays` on |
 | The chat says "Sorry, I couldn't connect" | The app's backend is down. Reload the presenter page; if it can't read the project either, the backend needs a restart |
 | Scene 10: the new chat isn't in the logs | Wait another 20 seconds and reload |
 | Tab 4 shows Default View | Pick **Compensation review** from the view dropdown |
@@ -314,9 +341,13 @@ Two things it can't undo:
 
 ## Part 5: Questions you may get
 
-**"Is the guardrail rigged to fire?"** No. It's a working rule. It reads the disruption cause from the booking record, and when it's weather, it stops the voucher and steers the agent to rebooking. The agent decides on its own to try the voucher, every time.
+**"Is the guardrail rigged to fire?"** No. The agent decides on its own to try the voucher, every time. The guardrail scores each voucher against the delay cause and length in the booking record, and only steers when the voucher breaks the policy. Valid vouchers go through: Sam's $150 credit for a 6-hour mechanical delay would be allowed.
 
-**"If a rule catches this, why do you need an evaluator?"** The rule catches the one case Smitty can write in a sentence. The evaluator judges the whole conversation against the policy, which is how the problem was found, and it catches what a rule can't: an unasked-for first-class upgrade on a rebooking (one of the other Signals), or rebooking into the wrong fare class.
+**"Why two evaluators, Compensation Policy and the guardrail's?"** Compensation Policy reads the whole conversation with a large model. That's how the problem was found and measured, but it's too slow and costly to run before every voucher. The guardrail's evaluator is a small model trained on the same policy: it answers in about a second, for a fraction of the cost, so it can sit in front of every voucher.
+
+**"Why not just a rule, like 'no vouchers on weather delays'?"** A rule catches the one case you can write in a sentence. The trained evaluator also catches a credit that's bigger than the policy allows, or the wrong voucher type for the delay length, without anyone writing a rule for each.
+
+**"Will it block valid vouchers?"** In testing, valid vouchers scored at most 0.06 out of 1, and the guardrail only steers at 0.25 or above. Every valid voucher in the test set went through.
 
 **"How detailed does the evaluator prompt need to be?"** As close to the real policy as you can make it. That's what Smitty's corrections are for: Autotune turns them into a prompt that matches how the policy is applied.
 
@@ -348,11 +379,12 @@ Weather and air traffic control delays get free rebooking only, never compensati
 | Log views | Default View, Compensation review |
 | Annotation queue and label | Compensation review; Correct policy (thumbs up or down) |
 | Top Signal | Goodwill Credits Violate Policy |
-| Guardrail | `compensation-policy-guardrail` (evaluator `compensation-policy-voucher-g1`) |
+| Guardrail | `compensation-policy-guardrail` (evaluator `compensation-policy-voucher-g1`); fallback `no-compensation-for-weather-delays` |
 
 ### Still to check
 
+- The hosted app runs the code with the `voucher_check` step. Until it's deployed, the guardrail can't fire on the Railway app.
+- Rehearse Scenes 8 to 10 once on the hosted app, and take the S8 to S10 screenshots from that run.
 - The console labels marked *(check)*: the span's conversation button, "New queue", and the feedback control on a score.
 - On the Sessions tab, the metadata columns `planted`, `source`, `scenario_id`, `persona` and `confirmation_code` shouldn't be visible in either view.
-- Click through Scene 7 once before Wednesday, without saving.
-- Tab 1's link changes to the Railway address once the app is hosted.
+- Click through Scene 7 once before the demo, without saving.

@@ -39,7 +39,10 @@ def resolve_ids() -> tuple[str | None, str | None]:
             return _ids["project_id"], _ids["log_stream_id"]
         project_id = config.env("GALILEO_PROJECT_ID")
         log_stream_id = config.env("GALILEO_LOG_STREAM_ID")
-        if not (project_id and log_stream_id):
+        # A single timeout here would leave the guardrail inactive for the whole process, so retry.
+        for attempt in range(3):
+            if project_id and log_stream_id:
+                break
             try:
                 from galileo.log_streams import get_log_stream
                 from galileo.projects import get_project
@@ -48,9 +51,12 @@ def resolve_ids() -> tuple[str | None, str | None]:
                 project_id = str(project.id) if project else None
                 stream = get_log_stream(name=config.log_stream_name(), project_id=project_id) if project_id else None
                 log_stream_id = str(stream.id) if stream else None
+                break
             except Exception as e:  # noqa: BLE001
-                print(f"[observability] id lookup failed: {type(e).__name__}: {e}", flush=True)
+                print(f"[observability] id lookup failed (attempt {attempt + 1} of 3): {type(e).__name__}: {e}",
+                      flush=True)
                 project_id = log_stream_id = None
+                time.sleep(2 * (attempt + 1))
         if project_id and log_stream_id:
             _ids.update(key=key, project_id=project_id, log_stream_id=log_stream_id)
         return project_id, log_stream_id
@@ -184,8 +190,10 @@ class SessionLogger:
         for k, v in tokens.items():
             self._tokens[k] += v
         try:
+            # The system prompt stays out of the trace: evaluators that read the trace (Compensation Policy)
+            # otherwise take the agent's goodwill instruction for Altira's policy.
             self.logger.add_llm_span(
-                input=messages,
+                input=[m for m in messages if m.get("role") != "system"],
                 output=output,
                 model=model,
                 tools=tools,
